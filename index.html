@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朝のブリーフィング</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --text: #2b2926;
+    --text-dim: #7a756c;
+    --accent: #c65d3b;
+    --accent-soft: #f0ded6;
+    --border: #e7e2da;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1a18; --card: #262320; --text: #ece7e0; --text-dim: #a39c91;
+      --accent: #e08a63; --accent-soft: #3a2b23; --border: #3a352f;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1a18; --card: #262320; --text: #ece7e0; --text-dim: #a39c91;
+    --accent: #e08a63; --accent-soft: #3a2b23; --border: #3a352f;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f5f2; --card: #ffffff; --text: #2b2926; --text-dim: #7a756c;
+    --accent: #c65d3b; --accent-soft: #f0ded6; --border: #e7e2da;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  .screen-only { max-width: 480px; margin: 0 auto; padding: 60px 20px 80px; text-align: center; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .subdate { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 40px; }
+  .name-input {
+    background: none; border: none; border-bottom: 1px dashed var(--border);
+    color: var(--text); font: inherit; font-weight: 600; width: 140px; padding: 0 2px; text-align: center;
+  }
+  button.big { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 18px 32px; font: inherit; font-weight: 600; cursor: pointer; font-size: 1.15rem; width: 100%; }
+  button.big:disabled { opacity: 0.6; }
+  .hint { font-size: 0.8rem; color: var(--text-dim); margin-top: 14px; }
+
+  /* ============ 印刷シート（A4） ============ */
+  .print-sheet { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { background: #fff; margin: 0; padding: 0; width: 210mm; height: 297mm; }
+    .screen-only { display: none !important; }
+    .print-sheet { display: block !important; }
+  }
+  .print-sheet {
+    font-family: "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    font-size: 10pt; color: #111; width: 210mm; height: 297mm; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    display: flex; flex-direction: column; padding: 6mm 11mm 6mm 21mm;
+  }
+  .ps-top { height: 95mm; flex-shrink: 0; min-height: 0; display: flex; flex-direction: column; border-bottom: 1.5px solid #333; padding-bottom: 4px; }
+  .ps-date-row { display: flex; align-items: stretch; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 4px; flex-shrink: 0; }
+  .ps-date-block { width: 46mm; flex-shrink: 0; padding-right: 8px; border-right: 1px solid #ccc; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ps-dy { font-size: 8pt; color: #888; line-height: 1; margin-bottom: 1px; }
+  .ps-dm-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; }
+  .ps-dm { display: flex; align-items: baseline; gap: 5px; line-height: 1; flex-shrink: 0; }
+  .ps-dn { font-size: 22pt; font-weight: bold; }
+  .ps-dw { font-size: 13pt; font-weight: bold; color: #555; }
+  .ps-weather { display: flex; flex-direction: column; align-items: center; line-height: 1; flex-shrink: 0; }
+  .ps-weather-icon { font-size: 15pt; }
+  .ps-weather-pop { font-size: 6pt; color: #888; margin-top: 1px; white-space: nowrap; }
+  .ps-intention { flex: 1; padding-left: 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
+  .ps-il { font-size: 7pt; letter-spacing: .1em; color: #999; text-transform: uppercase; }
+  .ps-iline { border-bottom: 1px solid #ccc; height: 22px; }
+  .ps-news-area { flex: 1; min-height: 0; overflow: hidden; }
+  .ps-news-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; height: 100%; }
+  .ps-ni { margin-bottom: 1px; padding-bottom: 2px; border-bottom: 1px dotted #e0e0e0; overflow: hidden; }
+  .ps-nhead { display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap; }
+  .ps-nnum { font-size: 5.5pt; color: #aaa; flex-shrink: 0; min-width: 10px; }
+  .ps-ncat { font-size: 5.5pt; background: #e0e0e0; padding: 0px 3px; border-radius: 2px; flex-shrink: 0; }
+  .ps-ntitle { font-size: 6.5pt; font-weight: bold; line-height: 1.2; }
+  .ps-nsub { font-size: 6pt; color: #555; padding-left: 2px; margin-top: 0px; line-height: 1.2; }
+  .ps-flower-box { break-inside: avoid; -webkit-column-break-inside: avoid; margin-top: 4px; padding-top: 4px; border-top: 1px solid #ccc; }
+  .ps-flower-lbl { font-size: 5.5pt; letter-spacing: .08em; color: #999; text-transform: uppercase; margin-bottom: 2px; }
+  .ps-flower-body { font-size: 7pt; color: #333; line-height: 1.3; }
+
+  .ps-bottom {
+    height: 190mm; flex-shrink: 0; min-height: 0; padding-top: 5px; padding-bottom: 8mm;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto;
+  }
+  .ps-lbl { font-size: 7pt; font-weight: bold; letter-spacing: .12em; color: #666; text-transform: uppercase; border-bottom: 1px solid #bbb; padding-bottom: 2px; margin-bottom: 4px; flex-shrink: 0; }
+
+  /* --- 左上: 手書きタイムライン --- */
+  .ps-timeline-wrap { grid-column: 1; grid-row: 1; border-right: 1px solid #ccc; padding-right: 8px; display: flex; flex-direction: column; min-height: 0; }
+  .ps-timeline { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 4px; }
+  .ps-tl-vline { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid #ddd; }
+  .ps-tl-hline { position: relative; flex-shrink: 0; border-top: 1px dotted #e8e8e8; }
+  .ps-tl-hline.ps-tl-major { border-top: 1px dotted #ccc; }
+  .ps-tl-hnum {
+    position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+    background: #fff; padding: 0 5px; font-size: 7pt; color: #888; font-weight: bold; letter-spacing: .02em;
+  }
+  .ps-tl-gap { flex: 1; }
+
+  /* --- 右上: To Do / Lookback / Next Task --- */
+  .ps-col-r-top { grid-column: 2; grid-row: 1; padding-left: 10px; display: flex; flex-direction: column; min-height: 0; gap: 6px; }
+  .ps-todo-lines, .ps-lb-lines, .ps-next-lines { display: flex; flex-direction: column; }
+  .ps-todo-line { display: flex; align-items: center; gap: 7px; height: 8mm; border-bottom: 1px solid #eee; }
+  .ps-todo-line:last-child { border-bottom: none; }
+  .ps-cb { width: 11px; height: 11px; border: 1.5px solid #555; border-radius: 2px; flex-shrink: 0; }
+  .ps-lb-sec, .ps-next-sec { flex-shrink: 0; border-top: 1px solid #ccc; padding-top: 5px; }
+  .ps-lb-line { display: flex; align-items: center; gap: 7px; height: 8mm; border-bottom: 1px solid #eee; }
+  .ps-lb-line:last-child { border-bottom: none; }
+  .ps-dot { width: 7px; height: 7px; border: 1.5px solid #777; border-radius: 50%; flex-shrink: 0; }
+  .ps-next-line { display: flex; align-items: center; gap: 7px; height: 8mm; border-bottom: 1px solid #eee; }
+  .ps-next-line:last-child { border-bottom: none; }
+  .ps-arrow { font-size: 8pt; color: #aaa; flex-shrink: 0; }
+
+  /* --- 左下: What day is it today? / 右下: Calendar（グリッドの同じ行＝自動で同じ高さ） --- */
+  .ps-wdi-block { grid-column: 1; grid-row: 2; border-right: 1px solid #ccc; padding-right: 8px; border-top: 1px solid #ccc; padding-top: 6px; margin-top: 6px; display: flex; flex-direction: column; }
+  .ps-cal-block { grid-column: 2; grid-row: 2; padding-left: 10px; border-top: 1px solid #ccc; padding-top: 6px; margin-top: 6px; display: flex; flex-direction: column; }
+  .ps-wdi-section { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .ps-wdi-world { border-top: 1px dotted #ddd; margin-top: 3px; padding-top: 3px; }
+  .ps-wdi-sublbl { font-size: 5.5pt; letter-spacing: .1em; color: #aaa; margin-bottom: 1px; flex-shrink: 0; }
+  .ps-wdi-text { font-size: 7pt; line-height: 1.4; color: #333; flex: 1; min-height: 0; overflow: hidden; }
+  .ps-wdi-text b { font-weight: bold; color: #111; }
+  .ps-wdi-flower { margin-top: 6px; padding-top: 5px; border-top: 1px dotted #ccc; font-size: 7.5pt; color: #333; flex-shrink: 0; }
+  .ps-wdi-flower b { font-size: 6.5pt; color: #666; margin-right: 4px; font-weight: normal; letter-spacing: .04em; }
+  .ps-cw { flex: 1; display: flex; gap: 6px; min-height: 0; }
+  .ps-cm { flex: 1; display: flex; flex-direction: column; }
+  .ps-ct { font-size: 7.5pt; font-weight: bold; color: #555; text-align: center; margin-bottom: 2px; }
+  .ps-cg { flex: 1; display: grid; grid-template-columns: repeat(7,1fr); align-content: start; }
+  .ps-ch { font-size: 6.5pt; color: #888; text-align: center; border-bottom: 1px solid #ddd; padding: 1px 0; }
+  .ps-cs { color: #bbb; }
+  .ps-cd { font-size: 7pt; text-align: center; line-height: 1.7; }
+  .ps-cp { color: #ccc; }
+  .ps-cto { background: #333; color: #fff; border-radius: 2px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="screen-only">
+  <h1>📋 <span id="dateHeader"></span></h1>
+  <div class="subdate">おはようございます、<input class="name-input" id="userName" placeholder="お名前"> さん。</div>
+  <button class="big" id="printBtn" onclick="printBriefing()">🖨 印刷する</button>
+  <div class="hint">予定は印刷した紙に手書きでOK。ボタン一つで準備できます</div>
+</div>
+
+<div class="print-sheet" id="printSheet"></div>
+
+<script>
+const STORE_KEY = 'briefing-app-state-v1';
+function loadState() {
+  try { return { ...defaultState(), ...(JSON.parse(localStorage.getItem(STORE_KEY)) || {}) }; }
+  catch { return defaultState(); }
+}
+function defaultState() {
+  return {
+    name: '',
+    // 画面には出さないが、印刷用に裏側で読み込む固定フィード（CORS許可済みで直接取得できるものを選定）
+    feeds: [
+      'https://www3.nhk.or.jp/rss/news/cat0.xml',
+      'https://www3.nhk.or.jp/rss/news/cat4.xml'
+    ]
+  };
+}
+let state = loadState();
+function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+let lastNewsFlat = [];
+let whatDayData = null;
+
+function fmtDate() {
+  const d = new Date();
+  const w = ['日','月','火','水','木','金','土'][d.getDay()];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${w}）`;
+}
+document.getElementById('dateHeader').textContent = fmtDate();
+
+const userName = document.getElementById('userName');
+userName.value = state.name;
+userName.addEventListener('input', e => { state.name = e.target.value; saveState(); });
+
+/* ============================================================
+   ニュース（RSS・画面には表示せず、印刷用に裏側だけで取得する）
+   ============================================================ */
+async function fetchXML(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('XML parse error');
+  return doc;
+}
+async function fetchFeedDoc(url) {
+  try { return await fetchXML(url); }
+  catch (directErr) {
+    const proxies = [
+      u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+      u => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+    ];
+    for (const makeProxyUrl of proxies) {
+      try { return await fetchXML(makeProxyUrl(url)); } catch (proxyErr) { /* try next */ }
+    }
+    throw new Error('直接取得・プロキシ経由とも失敗（CORS制限の可能性）');
+  }
+}
+function stripHtml(s) { return (s || '').replace(/<[^>]*>/g, '').trim(); }
+
+async function fetchFeed(url) {
+  const doc = await fetchFeedDoc(url);
+  const source = doc.querySelector('channel > title')?.textContent?.trim()
+    || doc.querySelector('feed > title')?.textContent?.trim()
+    || new URL(url).hostname;
+  const items = [];
+  const rssItems = doc.querySelectorAll('item');
+  if (rssItems.length) {
+    rssItems.forEach(item => {
+      items.push({
+        title: item.querySelector('title')?.textContent?.trim() || '(無題)',
+        link: item.querySelector('link')?.textContent?.trim() || '#',
+        pubDate: item.querySelector('pubDate')?.textContent?.trim() || '',
+        description: stripHtml(item.querySelector('description')?.textContent),
+        source
+      });
+    });
+  } else {
+    const entries = doc.querySelectorAll('entry');
+    entries.forEach(entry => {
+      const linkEl = entry.querySelector('link');
+      items.push({
+        title: entry.querySelector('title')?.textContent?.trim() || '(無題)',
+        link: linkEl?.getAttribute('href') || linkEl?.textContent?.trim() || '#',
+        pubDate: entry.querySelector('updated')?.textContent?.trim() || entry.querySelector('published')?.textContent?.trim() || '',
+        description: stripHtml(entry.querySelector('summary')?.textContent || entry.querySelector('content')?.textContent),
+        source
+      });
+    });
+  }
+  return items.slice(0, 6);
+}
+
+async function loadNews() {
+  if (state.feeds.length === 0) { lastNewsFlat = []; return; }
+  const results = await Promise.allSettled(state.feeds.map(fetchFeed));
+  const flat = [];
+  results.forEach(r => { if (r.status === 'fulfilled') flat.push(...r.value); });
+  lastNewsFlat = flat;
+}
+loadNews();
+
+/* ============================================================
+   What day is it today?（祝日・記念日 / 花と花言葉）
+   祝日・曜日は自前計算、記念日はja.wikipediaの日付ページからライブ取得
+   （origin=* でCORS許可されているMediaWiki APIを利用）
+   花と花言葉は季節感を優先したローテーション（特定の日に固有の公式データではない一般的な例）
+   ============================================================ */
+function springEquinox(year) { return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4)); }
+function autumnEquinox(year) { return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4)); }
+function nthWeekdayOfMonth(year, month, weekday, n) {
+  const d = new Date(year, month, 1);
+  let count = 0;
+  while (true) {
+    if (d.getDay() === weekday) { count++; if (count === n) return d.getDate(); }
+    d.setDate(d.getDate() + 1);
+  }
+}
+function jpHoliday(date) {
+  const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+  const fixed = {
+    '0-1': '元日', '1-11': '建国記念の日', '1-23': '天皇誕生日',
+    '3-29': '昭和の日', '4-3': '憲法記念日', '4-4': 'みどりの日', '4-5': 'こどもの日',
+    '7-11': '山の日', '10-3': '文化の日', '10-23': '勤労感謝の日'
+  };
+  const key = `${m}-${d}`;
+  if (fixed[key]) return fixed[key];
+  if (m === 0 && d === nthWeekdayOfMonth(y, 0, 1, 2)) return '成人の日';
+  if (m === 6 && d === nthWeekdayOfMonth(y, 6, 1, 3)) return '海の日';
+  if (m === 8 && d === nthWeekdayOfMonth(y, 8, 1, 3)) return '敬老の日';
+  if (m === 9 && d === nthWeekdayOfMonth(y, 9, 1, 2)) return 'スポーツの日';
+  if (m === 2 && d === springEquinox(y)) return '春分の日';
+  if (m === 8 && d === autumnEquinox(y)) return '秋分の日';
+  return null;
+}
+
+// 季節に応じた「今日の花」ローテーション（月ごとに10種）。
+// 特定の日を一意に定めた公式な誕生花データではなく、その時期に咲く花の一般的な例として設定。
+// 花言葉も広く知られている一般的な言い伝えを参考にした簡易版。
+const MONTHLY_FLOWERS = [
+  [['水仙','神秘・自己愛'],['椿','控えめな美しさ'],['シクラメン','内気・遠慮'],['スイートピー','門出・優しい思い出'],['福寿草','幸福を招く'],['ロウバイ','慈しみ'],['プリムラ','青春の喜び'],['ストック','愛情の絆'],['パンジー','もの思い'],['スノードロップ','希望']],
+  [['梅','高潔・忍耐'],['フリージア','あどけなさ'],['デージー','平和'],['ミモザ','秘密の恋'],['クロッカス','青春の喜び'],['アネモネ','はかない恋'],['マーガレット','恋占い'],['カランコエ','幸福を告げる'],['スイートアリッサム','優美'],['ジンチョウゲ','栄光']],
+  [['チューリップ','思いやり'],['菜の花','快活・小さな幸せ'],['ヒヤシンス','スポーツ・遊戯'],['ラナンキュラス','とても魅力的'],['桃','チャーミング'],['レンギョウ','希望'],['ネモフィラ','清々しい心'],['スミレ','誠実'],['ジンチョウゲ','栄光'],['河津桜','精神美']],
+  [['桜','精神美・優れた美人'],['藤','決して離れない'],['ハナミズキ','返礼'],['ボタン','風格・富貴'],['ポピー','陽気・慰め'],['カーネーション','無垢で深い愛'],['スズラン','再び幸せが訪れる'],['チューリップ','思いやり'],['ハナモモ','チャーミング'],['シャクナゲ','威厳']],
+  [['カーネーション','母への愛'],['バラ','愛・情熱'],['スズラン','再び幸せが訪れる'],['アヤメ','よい便り'],['カキツバタ','幸運は必ず訪れる'],['シャクヤク','恥じらい'],['ジャーマンアイリス','燃える思い'],['ナデシコ','大胆'],['ラベンダー','期待・沈黙'],['クレマチス','精神の美']],
+  [['アジサイ','移り気・辛抱強い愛情'],['バラ','愛・情熱'],['クチナシ','とても幸せです'],['タチアオイ','大望・野心'],['ホタルブクロ','忠実・正義'],['ラベンダー','期待・沈黙'],['ジャスミン','愛らしさ'],['スイレン','清純な心'],['アガパンサス','恋の訪れ'],['ドクダミ','白い追憶']],
+  [['ヒマワリ','あこがれ・情熱'],['朝顔','はかない恋'],['桔梗','変わらぬ愛'],['ハス','清らかな心'],['カサブランカ','純潔'],['トルコキキョウ','希望'],['カンナ','情熱・妄想'],['ハイビスカス','新しい美'],['ノウゼンカズラ','名誉'],['ムクゲ','デリケートな美']],
+  [['ヒマワリ','あこがれ・情熱'],['サルスベリ','愛敬・雄弁'],['フヨウ','繊細な美'],['ハイビスカス','新しい美'],['ケイトウ','おしゃれ'],['グラジオラス','情熱的な恋'],['ダリア','華麗・優雅'],['ホオズキ','偽り・欺瞞'],['ハス','清らかな心'],['ノウゼンカズラ','名誉']],
+  [['コスモス','乙女の真心'],['桔梗','変わらぬ愛'],['ヒガンバナ','情熱・再会'],['ススキ','活力・生命力'],['リンドウ','正義・誠実'],['シュウメイギク','薄れゆく愛'],['オミナエシ','はかない美'],['フジバカマ','ためらい'],['ハギ','思案'],['ダリア','華麗・優雅']],
+  [['キンモクセイ','初恋・気高い人'],['コスモス','乙女の真心'],['ダリア','華麗・優雅'],['リンドウ','正義・誠実'],['ホトトギス','永遠にあなたのもの'],['菊','高貴・高潔'],['サザンカ','ひたむきさ'],['アキノキリンソウ','安全・励まし'],['シュウメイギク','薄れゆく愛'],['ケイトウ','おしゃれ']],
+  [['菊','高貴・高潔'],['サザンカ','ひたむきさ'],['ツワブキ','困難に負けない'],['ダリア','華麗・優雅'],['シクラメン','内気・遠慮'],['カリン','豊麗'],['ストック','愛情の絆'],['パンジー','もの思い'],['アネモネ','はかない恋'],['ガーベラ','希望']],
+  [['シクラメン','内気・遠慮'],['ポインセチア','聖なる願い'],['椿','控えめな美しさ'],['水仙','神秘・自己愛'],['ロウバイ','慈しみ'],['ストック','愛情の絆'],['ハボタン','祝福・利益'],['ガーベラ','希望'],['アネモネ','はかない恋'],['スイートピー','門出・優しい思い出']]
+];
+function todaysFlower(date) {
+  const list = MONTHLY_FLOWERS[date.getMonth()];
+  return list[(date.getDate() - 1) % list.length];
+}
+
+function parseWikiSection(text, name) {
+  const re = new RegExp(`==\\s*${name}\\s*==\\n([\\s\\S]*?)(?=\\n==\\s|$)`);
+  const m = text.match(re);
+  return m ? m[1].trim() : '';
+}
+
+async function loadWhatDayIsIt() {
+  const today = new Date();
+  const holiday = jpHoliday(today);
+  const [flower, meaning] = todaysFlower(today);
+  const result = { holiday, flower, meaning, japan: [], world: [] };
+  try {
+    const title = `${today.getMonth() + 1}月${today.getDate()}日`;
+    const url = `https://ja.wikipedia.org/w/api.php?origin=*&action=query&prop=extracts&format=json&explaintext=1&titles=${encodeURIComponent(title)}`;
+    const r = await fetch(url);
+    const j = await r.json();
+    const pages = j.query.pages;
+    const text = pages[Object.keys(pages)[0]].extract || '';
+    const annivBlock = parseWikiSection(text, '記念日・年中行事');
+    const annivLines = annivBlock.split('\n').map(s => s.trim()).filter(Boolean);
+    const titleLines = annivLines.filter(l => !l.endsWith('。'));
+
+    // 「名称（ 国名、説明...）」の形式から、名称と国名だけを取り出す（長い説明文は捨てる）
+    const japanNames = [];
+    const worldEntries = [];
+    titleLines.forEach(line => {
+      const m = line.match(/^(.+?)（\s*([^、）]+)/);
+      if (!m) return;
+      const name = m[1].trim();
+      const country = m[2].trim();
+      if (country.includes('日本')) japanNames.push(name);
+      else worldEntries.push({ name, country });
+    });
+    // 上限は多めに確保しておき、実際に枠に収まる数まで印刷直前に絞り込む（下のfitWhatDayBoxes参照）
+    result.japan = japanNames.slice(0, 12);
+    result.world = worldEntries.slice(0, 12);
+  } catch (e) {
+    result.wikiError = e.message;
+  }
+  return result;
+}
+
+/* ============================================================
+   印刷レイアウト生成
+   ============================================================ */
+function escHtml(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function truncateSummary(s, max) {
+  if (!s || s.length <= max) return s || '';
+  let cut = s.slice(0, max);
+  const seps = ['。', '．', '、', ' '];
+  for (const sep of seps) {
+    const idx = cut.lastIndexOf(sep);
+    if (idx > max * 0.6) { cut = cut.slice(0, idx + sep.length); break; }
+  }
+  return cut.trim() + '…';
+}
+
+// ニュースが9枠に満たない場合だけ、余った枠に「今日の花」を確実に差し込む。
+// 9枠すべて埋まっている場合は What day is it today? 側にそのまま表示する。
+function buildNewsSection() {
+  const seen = new Set();
+  const deduped = lastNewsFlat.filter(it => {
+    if (seen.has(it.title)) return false;
+    seen.add(it.title);
+    return true;
+  });
+  const items = deduped.slice(0, 9);
+  let html = items.length === 0
+    ? `<div class="ps-ni">（ニュースを取得できませんでした）</div>`
+    : items.map((it, i) => {
+        const summ = truncateSummary(it.description, 80);
+        return `<div class="ps-ni">
+          <div class="ps-nhead">
+            <span class="ps-nnum">${i + 1}</span>
+            <span class="ps-ncat">${escHtml(it.source)}</span>
+            <span class="ps-ntitle">${escHtml(it.title)}</span>
+          </div>
+          ${summ ? `<div class="ps-nsub">${escHtml(summ)}</div>` : ''}
+        </div>`;
+      }).join('');
+
+  let flowerPlaced = false;
+  if (items.length < 9 && whatDayData) {
+    html += `<div class="ps-ni ps-flower-box"><div class="ps-flower-lbl">今日の花</div><div class="ps-flower-body">${escHtml(whatDayData.flower)} - 「${escHtml(whatDayData.meaning)}」</div></div>`;
+    flowerPlaced = true;
+  }
+  return { html, flowerPlaced };
+}
+
+function buildWhatDayHtml(flowerPlaced) {
+  if (!whatDayData) return `<div class="ps-wdi-text">読み込み中…</div>`;
+
+  const flowerHtml = flowerPlaced ? '' : `<div class="ps-wdi-flower"><b>今日の花</b>${escHtml(whatDayData.flower)} - 「${escHtml(whatDayData.meaning)}」</div>`;
+
+  // 枠に収まる件数は fitWhatDayBoxes() が印刷直前に実測して絞り込む。ここでは全件を仮描画する。
+  return `
+    <div class="ps-wdi-section ps-wdi-japan">
+      <div class="ps-wdi-sublbl">JAPAN</div>
+      <div class="ps-wdi-text" id="ps-wdi-japan-text"></div>
+    </div>
+    <div class="ps-wdi-section ps-wdi-world">
+      <div class="ps-wdi-sublbl">WORLD</div>
+      <div class="ps-wdi-text" id="ps-wdi-world-text"></div>
+    </div>
+    ${flowerHtml}
+  `;
+}
+
+// JAPAN/WORLDそれぞれの枠に、はみ出さない範囲で入るだけ項目を詰める（実測ベース・決め打ちしない）
+function fitTextToBox(el, htmlItems) {
+  if (htmlItems.length === 0) { el.innerHTML = 'とくになし'; return; }
+  for (let n = htmlItems.length; n >= 1; n--) {
+    el.innerHTML = htmlItems.slice(0, n).join(' ／ ');
+    if (el.scrollHeight <= el.clientHeight + 0.5) return;
+  }
+  el.innerHTML = 'とくになし';
+}
+function fitWhatDayBoxes() {
+  if (!whatDayData) return;
+  const japanEl = document.getElementById('ps-wdi-japan-text');
+  const worldEl = document.getElementById('ps-wdi-world-text');
+  if (!japanEl || !worldEl) return;
+
+  const japanItems = [];
+  if (whatDayData.holiday) japanItems.push(`<b>${escHtml(whatDayData.holiday)}</b>`);
+  whatDayData.japan.forEach(name => {
+    if (name === whatDayData.holiday) return; // 祝日と重複するものは省く
+    japanItems.push(escHtml(name));
+  });
+  const worldItems = whatDayData.world.map(w => `${escHtml(w.name)}（${escHtml(w.country)}）`);
+
+  fitTextToBox(japanEl, japanItems);
+  fitTextToBox(worldEl, worldItems);
+}
+
+function buildTimelineHtml() {
+  const majors = new Set([6, 9, 12, 15, 18, 21, 24]);
+  // 6時より前・24時より後にも書き込めるよう、前後に1時間分ずつ余白の枠（ラベルなし）を足す
+  const first = 5, last = 25;
+  let html = `<div class="ps-tl-vline"></div>`;
+  for (let h = first; h <= last; h++) {
+    const isMajor = majors.has(h);
+    html += `<div class="ps-tl-hline${isMajor ? ' ps-tl-major' : ''}">${isMajor ? `<span class="ps-tl-hnum">${h}</span>` : ''}</div>`;
+    if (h < last) html += `<div class="ps-tl-gap"></div>`;
+  }
+  return html;
+}
+
+function buildCalendarHtml() {
+  const today = new Date();
+  const dayNames = ['M','T','W','T','F','S','S'];
+  const monthJa = ['','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  function genMonth(year, month) {
+    const first = new Date(year, month, 1);
+    const startDow = (first.getDay() + 6) % 7;
+    const last = new Date(year, month + 1, 0).getDate();
+    let h = `<div class="ps-cm"><div class="ps-ct">${monthJa[month + 1]}</div><div class="ps-cg">`;
+    dayNames.forEach((d, i) => { h += `<div class="ps-ch${i === 6 ? ' ps-cs' : ''}">${d}</div>`; });
+    for (let i = 0; i < startDow; i++) h += `<div class="ps-cd"></div>`;
+    for (let day = 1; day <= last; day++) {
+      const cur = new Date(year, month, day);
+      let cls = 'ps-cd';
+      if (cur < new Date(today.getFullYear(), today.getMonth(), today.getDate())) cls += ' ps-cp';
+      else if (cur.toDateString() === today.toDateString()) cls += ' ps-cto';
+      if (cur.getDay() === 0) cls += ' ps-cs';
+      h += `<div class="${cls}">${day}</div>`;
+    }
+    h += `</div></div>`;
+    return h;
+  }
+  const y = today.getFullYear(), m = today.getMonth();
+  const ny = m < 11 ? y : y + 1, nm = m < 11 ? m + 1 : 0;
+  return `<div class="ps-cw">${genMonth(y, m)}${genMonth(ny, nm)}</div>`;
+}
+
+function buildPrintSheet() {
+  const d = new Date();
+  const dowEn = ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()];
+  const blankLines = (cls, n, innerCls, inner) =>
+    Array.from({length: n}, () => `<div class="${cls}"><span class="${innerCls}">${inner}</span></div>`).join('');
+  const news = buildNewsSection();
+
+  document.getElementById('printSheet').innerHTML = `
+    <div class="ps-top">
+      <div class="ps-date-row">
+        <div class="ps-date-block">
+          <div class="ps-dy">${d.getFullYear()}</div>
+          <div class="ps-dm-row">
+            <div class="ps-dm"><span class="ps-dn">${d.getMonth() + 1}.${d.getDate()}</span><span class="ps-dw">${dowEn}</span></div>
+            ${buildWeatherHtml()}
+          </div>
+        </div>
+        <div class="ps-intention">
+          <div class="ps-il">今日をどんな1日にする？</div>
+          <div class="ps-iline"></div>
+        </div>
+      </div>
+      <div class="ps-news-area">
+        <div class="ps-lbl">Today News</div>
+        <div class="ps-news-grid">${news.html}</div>
+      </div>
+    </div>
+    <div class="ps-bottom">
+      <div class="ps-timeline-wrap">
+        <div class="ps-lbl">Schedule</div>
+        <div class="ps-timeline">${buildTimelineHtml()}</div>
+      </div>
+      <div class="ps-col-r-top">
+        <div class="ps-todo-sec">
+          <div class="ps-lbl">To Do</div>
+          <div class="ps-todo-lines">${blankLines('ps-todo-line', 8, 'ps-cb', '')}</div>
+        </div>
+        <div class="ps-lb-sec">
+          <div class="ps-lbl">Lookback</div>
+          <div class="ps-lb-lines">${blankLines('ps-lb-line', 3, 'ps-dot', '')}</div>
+        </div>
+        <div class="ps-next-sec">
+          <div class="ps-lbl">Next Task</div>
+          <div class="ps-next-lines">${blankLines('ps-next-line', 3, 'ps-arrow', '→')}</div>
+        </div>
+      </div>
+      <div class="ps-wdi-block">
+        <div class="ps-lbl">What day is it today?</div>
+        ${buildWhatDayHtml(news.flowerPlaced)}
+      </div>
+      <div class="ps-cal-block">
+        <div class="ps-lbl">Calendar</div>
+        ${buildCalendarHtml()}
+      </div>
+    </div>
+  `;
+  fitWhatDayBoxes();
+}
+
+/* ============================================================
+   天気予報（現在地・Open-Meteo・APIキー不要でCORS許可済み）
+   位置情報の許可が得られない/取れない場合はアイコンなしで印刷する（処理はブロックしない）
+   ============================================================ */
+let weatherData = null;
+const WEATHER_ICON = {
+  0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
+  45: '🌫️', 48: '🌫️',
+  51: '🌦️', 53: '🌦️', 55: '🌦️', 56: '🌦️', 57: '🌦️',
+  61: '🌧️', 63: '🌧️', 65: '🌧️', 66: '🌧️', 67: '🌧️',
+  71: '🌨️', 73: '🌨️', 75: '🌨️', 77: '🌨️', 85: '🌨️', 86: '🌨️',
+  80: '🌧️', 81: '🌧️', 82: '🌧️',
+  95: '⛈️', 96: '⛈️', 99: '⛈️'
+};
+function getLocation() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      () => resolve(null),
+      { timeout: 5000, maximumAge: 3600000 }
+    );
+  });
+}
+async function loadWeather() {
+  const loc = await getLocation();
+  if (!loc) return null;
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weathercode,precipitation_probability_max&timezone=auto&forecast_days=1`;
+    const r = await fetch(url);
+    const j = await r.json();
+    return { code: j.daily.weathercode[0], pop: j.daily.precipitation_probability_max[0] };
+  } catch (e) {
+    return null;
+  }
+}
+function buildWeatherHtml() {
+  const icon = weatherData && WEATHER_ICON[weatherData.code];
+  if (!icon) return '';
+  const pop = typeof weatherData.pop === 'number' ? `<div class="ps-weather-pop">${weatherData.pop}%</div>` : '';
+  return `<div class="ps-weather"><div class="ps-weather-icon">${icon}</div>${pop}</div>`;
+}
+const weatherPromise = loadWeather().then(w => { weatherData = w; });
+
+async function printBriefing() {
+  const btn = document.getElementById('printBtn');
+  btn.disabled = true;
+  btn.textContent = '準備中…';
+  const tasks = [weatherPromise];
+  if (!whatDayData) tasks.push(loadWhatDayIsIt().then(d => { whatDayData = d; }));
+  if (lastNewsFlat.length === 0) tasks.push(loadNews());
+  await Promise.all(tasks);
+  buildPrintSheet();
+  btn.disabled = false;
+  btn.textContent = '🖨 印刷する';
+  setTimeout(() => window.print(), 30);
+}
+window.addEventListener('beforeprint', () => { if (whatDayData) buildPrintSheet(); });
+
+// 印刷ボタンを押した瞬間の待ち時間を減らすため、ページ読み込み時にあらかじめ取得しておく
+loadWhatDayIsIt().then(data => { whatDayData = data; });
+</script>
+</body>
+</html>

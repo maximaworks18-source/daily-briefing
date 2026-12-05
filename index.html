@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="今日の予定、やること、振り返りをA4一枚に。登録不要で印刷できるデイリープランナー。">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https:; base-uri 'none'; form-action 'none'">
 <title>朝のブリーフィング | ODD Design</title>
 <style>
   :root {
@@ -47,6 +47,15 @@
   .intro { margin: 0 0 24px; }
   button.big { background: #a74326; color: #fff; border: none; border-radius: 12px; padding: 16px 24px; font: inherit; font-weight: 600; cursor: pointer; font-size: 1.15rem; width: 100%; }
   .hint, .site-footer { font-size: 0.875rem; color: var(--text-dim); }
+  .news-settings { text-align: left; padding: 12px 0; margin-top: 20px; border-block: 1px solid var(--border); }
+  .news-settings summary { cursor: pointer; font-weight: 600; }
+  .news-settings label { display: block; margin: 10px 0 4px; }
+  .news-settings textarea, .news-settings input { width: 100%; font: inherit; }
+  .news-settings textarea { padding: 8px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; resize: vertical; }
+  .news-settings button { margin-top: 5px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+  .news-preview { text-align: left; padding-left: 1.4em; overflow-wrap: anywhere; }
+  .news-preview li { margin: 4px 0; }
+  .news-preview small { color: var(--text-dim); }
   .resources { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0; }
   a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
   .use-notice { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; text-align: left; }
@@ -82,6 +91,10 @@
   .ps-note-lines { flex: 1; display: grid; grid-template-rows: repeat(7, 1fr); gap: 0; }
   .ps-note-line { border-bottom: 1px solid #e5e5e5; }
   .ps-note-line:last-child { border-bottom: 0; }
+  .ps-news-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2mm 4mm; margin: 0 0 2mm; padding: 0; list-style: none; }
+  .ps-news-list li { border-bottom: 1px dotted #ddd; padding-bottom: 1mm; font-size: 8pt; line-height: 1.25; overflow-wrap: anywhere; }
+  .ps-news-list a { text-decoration: none; }
+  .ps-news-list small { display: block; font-size: 7pt; color: #555; }
 
   .ps-bottom {
     height: 190mm; flex-shrink: 0; min-height: 0; padding-top: 5px; padding-bottom: 8mm;
@@ -140,15 +153,26 @@
   <p class="intro">予定、やること、振り返りをA4一枚に。印刷して手書きで使えます。</p>
   <button class="big" type="button" id="printBtn">A4で印刷する</button>
   <p class="hint">印刷画面からPDFとして保存できます。</p>
+  <details class="news-settings">
+    <summary>ニュースの配信元を設定</summary>
+    <label for="feedUrls">RSS・AtomのURL（1行に1件、最大5件）</label>
+    <textarea id="feedUrls" rows="3" spellcheck="false" autocomplete="off" aria-describedby="feedHelp"></textarea>
+    <button id="refreshNews" type="button">設定を保存して取得</button>
+    <button id="resetNews" type="button">初期設定に戻す</button>
+    <p id="feedHelp" class="hint">空欄で保存するとURLからの取得を停止します。直接取得できない場合は、保存済みのRSS・Atomファイルを読み込めます。</p>
+    <label for="feedFile">RSS・Atomファイルを読み込む</label>
+    <input id="feedFile" type="file" accept=".rss,.rdf,.atom,.xml,application/xml,application/rss+xml,application/atom+xml">
+  </details>
+  <p class="hint" id="newsStatus" role="status"></p>
+  <ul id="newsPreview" class="news-preview" aria-label="ニュースの見出し" hidden></ul>
   <nav class="resources" aria-label="参考リンク">
-    <a href="https://news.web.nhk/newsweb" target="_blank" rel="noopener noreferrer">NHKニュース（外部）</a>
     <a id="dayLink" href="https://ja.wikipedia.org/" target="_blank" rel="noopener noreferrer">今日は何の日（Wikipedia）</a>
   </nav>
   <details class="use-notice">
     <summary>利用案内とプライバシー</summary>
     <p>このツールは登録不要で無料です。作成した用紙は、ご家庭や職場などで印刷・共有できます。</p>
-    <p>予定などは印刷した紙に記入します。本ツールに入力・送信する欄はありません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
-    <p>ニュースや記念日は外部サイトで確認できます。外部サイトには各運営元の利用条件が適用されます。</p>
+    <p>ニュースはブラウザから設定した配信元へ直接取得します。配信元にはアクセス時のIPアドレスなどが伝わります。RSSのURL設定はこのブラウザに保存し、見出しと読み込んだファイルはアプリ運営者へ送信しません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
+    <p>初期設定のニュースは<a href="https://www.city.osaka.lg.jp/main/site_policy/0000000148.html">大阪市のRSS</a>（CC BY）の見出しを抜粋しています。追加した配信元の見出しを含む用紙を共有するときは、その配信元の利用条件に従ってください。</p>
     <p>印刷用紙に表示する日本の祝日・休日（2026年・2027年）は、<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府「国民の祝日について」</a>をもとに編集しています。季節の花と花言葉は一例です。</p>
   </details>
   <footer class="site-footer">ODD Design</footer>
@@ -157,6 +181,166 @@
 <div class="print-sheet" id="printSheet"></div>
 
 <script>
+const DEFAULT_FEED = 'https://www.city.osaka.lg.jp/main/rss/rss_new.xml';
+const OSAKA_POLICY = 'https://www.city.osaka.lg.jp/main/site_policy/0000000148.html';
+const FEED_KEY = 'daily-briefing-feed-urls';
+const MAX_FEEDS = 5;
+const MAX_HEADLINES = 6;
+const MAX_XML_SIZE = 2_000_000;
+const feedUrls = document.getElementById('feedUrls');
+const feedFile = document.getElementById('feedFile');
+const newsStatus = document.getElementById('newsStatus');
+let activeRequest;
+let newsItems = [];
+
+function getWebUrl(value, base) {
+  try {
+    const url = new URL(value, base);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function childrenNamed(element, name) {
+  return Array.from(element.children).filter(child => child.localName === name);
+}
+
+function readText(element, name) {
+  return childrenNamed(element, name)[0]?.textContent.trim() || '';
+}
+
+function parseFeed(xml, baseUrl, sourceName, isDefault = false) {
+  const parsed = new DOMParser().parseFromString(xml, 'application/xml');
+  const root = parsed.documentElement;
+  if (!['rss', 'RDF', 'feed'].includes(root.localName) || parsed.querySelector('parsererror')) {
+    throw new Error('有効なRSS・Atom形式ではありません。');
+  }
+
+  const channel = childrenNamed(root, 'channel')[0] || root;
+  const atom = root.localName === 'feed';
+  const container = root.localName === 'rss' ? channel : root;
+  const source = isDefault ? '大阪市（CC BY）' : (readText(channel, 'title') || sourceName).slice(0, 80);
+
+  return childrenNamed(container, atom ? 'entry' : 'item').map(entry => {
+    const title = readText(entry, 'title').replace(/\s+/g, ' ');
+    const atomLink = childrenNamed(entry, 'link').find(link => [null, 'alternate'].includes(link.getAttribute('rel')));
+    const href = atom ? atomLink?.getAttribute('href') : readText(entry, 'link');
+    const link = href ? getWebUrl(href, baseUrl)?.href : undefined;
+    const date = Date.parse(readText(entry, 'pubDate') || readText(entry, 'published')
+      || readText(entry, 'updated') || readText(entry, 'date'));
+    return { title, source, link, date, sourceLink: isDefault ? OSAKA_POLICY : undefined };
+  }).filter(item => item.title);
+}
+
+function newsLabel(text, href) {
+  const label = document.createElement(href ? 'a' : 'span');
+  label.textContent = text;
+  if (href) {
+    label.href = href;
+    label.target = '_blank';
+    label.rel = 'noopener noreferrer';
+  }
+  return label;
+}
+
+function renderNews(list) {
+  const print = list.classList.contains('ps-news-list');
+  list.replaceChildren();
+  for (const item of newsItems) {
+    const row = document.createElement('li');
+    const title = print && item.title.length > 100 ? item.title.slice(0, 99) + '…' : item.title;
+    const credit = document.createElement('small');
+    credit.append(' ', newsLabel(item.source, item.sourceLink));
+    row.append(newsLabel(title, item.link), credit);
+    list.append(row);
+  }
+}
+
+function updateNews(items, message) {
+  const seen = new Set();
+  newsItems = items.sort((a, b) => (b.date || 0) - (a.date || 0)).filter(item => {
+    const key = item.link || item.title;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, MAX_HEADLINES);
+  newsStatus.textContent = message;
+  const preview = document.getElementById('newsPreview');
+  renderNews(preview);
+  preview.hidden = newsItems.length === 0;
+  refreshBriefing();
+}
+
+function startNewsRequest() {
+  activeRequest?.abort();
+  activeRequest = new AbortController();
+  return activeRequest;
+}
+
+async function fetchFeed(url, signal) {
+  const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal });
+  if (!response.ok) throw new Error('RSSの取得に失敗しました。');
+  const xml = await response.text();
+  if (xml.length > MAX_XML_SIZE) throw new Error('RSSのサイズが上限を超えました。');
+  return parseFeed(xml, response.url || url.href, url.hostname, url.href === DEFAULT_FEED);
+}
+
+async function fetchNews(save = false) {
+  const lines = feedUrls.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const urls = [...new Set(lines)].map(line => getWebUrl(line));
+  if (urls.length > MAX_FEEDS || urls.some(url => url?.protocol !== 'https:')) {
+    startNewsRequest();
+    newsStatus.textContent = 'HTTPSのRSS・Atom URLを1行に1件、最大5件まで入力してください。';
+    return;
+  }
+
+  const request = startNewsRequest();
+  let storageNote = '';
+  if (save) {
+    try { localStorage.setItem(FEED_KEY, urls.map(url => url.href).join('\n')); }
+    catch { storageNote = ' このブラウザでは設定を保存できませんでした。'; }
+  }
+  if (urls.length === 0) {
+    updateNews([], 'URLからの取得は停止中です。' + storageNote);
+    return;
+  }
+
+  updateNews([], 'ニュースを取得中…');
+  const timer = setTimeout(() => request.abort(), 6500);
+  const results = await Promise.allSettled(urls.map(url => fetchFeed(url, request.signal)));
+  clearTimeout(timer);
+  if (activeRequest !== request) return;
+
+  const items = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
+  const failed = results.filter(result => result.status === 'rejected').length;
+  const messages = [];
+  if (items.length) messages.push('取得した見出しをA4に印刷できます。');
+  if (!items.length && !failed) messages.push('新着の見出しはありません。');
+  if (failed) messages.push(`${failed}件の配信元から取得できませんでした。URLとブラウザからの取得許可（CORS）を確認するか、RSSファイルを読み込んでください。`);
+  updateNews(items, messages.join(' ') + storageNote);
+}
+
+document.getElementById('refreshNews').addEventListener('click', () => fetchNews(true));
+document.getElementById('resetNews').addEventListener('click', () => {
+  feedUrls.value = DEFAULT_FEED;
+  fetchNews(true);
+});
+feedFile.addEventListener('change', async () => {
+  const file = feedFile.files[0];
+  feedFile.value = '';
+  if (!file) return;
+  const request = startNewsRequest();
+  try {
+    if (file.size > MAX_XML_SIZE) throw new Error('2 MB以下のRSS・Atomファイルを選んでください。');
+    const items = parseFeed(await file.text(), undefined, file.name);
+    if (activeRequest !== request) return;
+    updateNews(items, items.length ? 'ファイルの見出しをA4に印刷できます。' : 'ファイルに見出しはありません。');
+  } catch (error) {
+    if (activeRequest === request) newsStatus.textContent = error.message;
+  }
+});
+
 // 内閣府「国民の祝日について」の公表日付を掲載年ごとに収録。
 const HOLIDAYS = {
   2026: {
@@ -274,8 +458,9 @@ function buildPrintSheet(d) {
         </div>
       </div>
       <div class="ps-notes">
+        ${newsItems.length ? '<div class="ps-lbl">ニュース</div><ul class="ps-news-list"></ul>' : ''}
         <div class="ps-lbl">メモ</div>
-        <div class="ps-note-lines">${'<div class="ps-note-line"></div>'.repeat(7)}</div>
+        <div class="ps-note-lines">${'<div class="ps-note-line"></div>'.repeat(newsItems.length ? 3 : 7)}</div>
       </div>
     </div>
     <div class="ps-bottom">
@@ -307,6 +492,8 @@ function buildPrintSheet(d) {
       </div>
     </div>
   `;
+  const printNews = document.querySelector('.ps-news-list');
+  if (printNews) renderNews(printNews);
 }
 
 function refreshBriefing() {
@@ -322,6 +509,12 @@ document.getElementById('printBtn').addEventListener('click', () => {
 window.addEventListener('focus', refreshBriefing);
 window.addEventListener('beforeprint', refreshBriefing);
 refreshBriefing();
+try {
+  feedUrls.value = localStorage.getItem(FEED_KEY) ?? DEFAULT_FEED;
+} catch {
+  feedUrls.value = DEFAULT_FEED;
+}
+fetchNews();
 </script>
 </body>
 </html>

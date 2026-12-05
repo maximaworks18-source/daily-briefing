@@ -9,43 +9,70 @@
 <title>朝のブリーフィング | ODD Design</title>
 <style>
   :root {
-    --bg: #f6f5f2;
-    --card: #ffffff;
-    --text: #2b2926;
-    --text-dim: #7a756c;
-    --accent: #c65d3b;
-    --accent-soft: #f0ded6;
-    --border: #e7e2da;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    color-scheme: light dark;
+    --bg: #f5f7f3;
+    --preview: #e4ebe3;
+    --card: #fff;
+    --text: #192722;
+    --text-dim: #4f6057;
+    --accent: #245d4b;
+    --button-text: #fff;
+    --border: #c6d2c8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1a18; --card: #262320; --text: #ece7e0; --text-dim: #a39c91;
-      --accent: #e08a63; --accent-soft: #3a2b23; --border: #3a352f;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --bg: #17201c;
+      --preview: #202c26;
+      --card: #202b25;
+      --text: #ecf3ed;
+      --text-dim: #b9c7bc;
+      --accent: #add7c1;
+      --button-text: #13261d;
+      --border: #42544a;
     }
-  }
-  :root[data-theme="dark"] {
-    --bg: #1c1a18; --card: #262320; --text: #ece7e0; --text-dim: #a39c91;
-    --accent: #e08a63; --accent-soft: #3a2b23; --border: #3a352f;
-    --shadow: 0 1px 3px rgba(0,0,0,0.3);
-  }
-  :root[data-theme="light"] {
-    --bg: #f6f5f2; --card: #ffffff; --text: #2b2926; --text-dim: #7a756c;
-    --accent: #c65d3b; --accent-soft: #f0ded6; --border: #e7e2da;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   }
   * { box-sizing: border-box; }
   body {
+    margin: 0;
     background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
     line-height: 1.6;
   }
-  .screen-only { max-width: 480px; margin: 0 auto; padding: clamp(32px, 8vw, 60px) 20px 48px; text-align: center; }
-  h1 { font-size: 1.65rem; margin: 0 0 4px; }
-  .date { color: var(--text-dim); margin: 0 0 24px; }
-  .intro { margin: 0 0 24px; }
-  button.big { background: #a74326; color: #fff; border: none; border-radius: 12px; padding: 16px 24px; font: inherit; font-weight: 600; cursor: pointer; font-size: 1.15rem; width: 100%; }
+  .site-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 20px clamp(24px, 4vw, 64px);
+    width: min(100% - 64px, 1200px);
+    margin: 0 auto;
+    padding: 36px 0 0;
+  }
+  .site-header {
+    grid-column: 1 / -1;
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px;
+    padding: 0 0 14px; border-bottom: 1px solid var(--border);
+  }
+  h1 { font-size: clamp(1.65rem, 2.8vw, 2.45rem); line-height: 1.25; letter-spacing: -0.04em; margin: 0; }
+  .date { color: var(--text-dim); margin: 0; font-variant-numeric: tabular-nums; }
+  .preview-panel { margin: 0; min-width: 0; }
+  .preview-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 0 0 8px; font-weight: 650; }
+  .preview-heading span { font-size: 0.875rem; color: var(--text-dim); font-weight: 500; }
+  .preview-stage { background: var(--preview); padding: clamp(14px, 3vw, 32px); }
+  .preview-paper {
+    position: relative;
+    width: min(100%, 565px);
+    aspect-ratio: 210 / 297;
+    margin-inline: auto;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 2px #030d0826, 0 12px 32px #030d081a;
+  }
+  .controls { min-width: 0; }
+  .controls h2 { margin: 0 0 2px; font-size: 1.25rem; }
+  .intro { margin: 0 0 16px; color: var(--text-dim); }
+  button.big {
+    background: var(--accent); color: var(--button-text); border: 0; border-radius: 6px; padding: 13px 20px;
+    font: inherit; font-weight: 650; cursor: pointer; width: 100%;
+  }
   button.big:disabled { opacity: 0.65; cursor: wait; }
   .hint, .site-footer { font-size: 0.875rem; color: var(--text-dim); }
   .news-settings { text-align: left; padding: 12px 0; margin-top: 20px; border-block: 1px solid var(--border); }
@@ -54,29 +81,38 @@
   .news-settings textarea, .news-settings input { width: 100%; font: inherit; }
   .news-settings textarea { padding: 8px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; resize: vertical; }
   .news-settings button { margin-top: 5px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
-  .news-preview { text-align: left; padding-left: 1.4em; overflow-wrap: anywhere; }
-  .news-preview li { margin: 4px 0; }
-  .news-preview small { color: var(--text-dim); }
-  .resources { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0; }
+  .resources { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0; }
   a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
   .use-notice { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; text-align: left; }
   .use-notice summary { font-weight: 600; cursor: pointer; }
   .use-notice p { font-size: 0.875rem; margin: 12px 0 4px; }
-  .site-footer { margin-top: 22px; }
+  .site-footer { grid-column: 1 / -1; text-align: center; padding: 18px 0 24px; border-top: 1px solid var(--border); }
+  .preset-options { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-options button { margin: 0; text-align: left; }
+  .preset-options button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
+  .custom-fields { margin-top: 12px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media screen and (max-width: 750px) {
+    .site-layout { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); padding-top: 20px; }
+  }
 
   /* ============ 印刷シート（A4） ============ */
-  .print-sheet { display: none; }
-  @media print {
-    @page { size: A4 portrait; margin: 0; }
-    html, body { background: #fff; margin: 0; padding: 0; width: 210mm; height: 297mm; }
-    .screen-only { display: none !important; }
-    .print-sheet { display: block !important; }
-  }
   .print-sheet {
+    position: relative;
     font-family: "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-    font-size: 10pt; color: #111; width: 210mm; height: 297mm; overflow: hidden;
+    font-size: 10pt; color: #111; background: #fff; width: 210mm; height: 297mm; overflow: hidden;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
     padding: 6mm 11mm 6mm 21mm;
+  }
+  @media screen {
+    .print-sheet { transform: scale(var(--preview-scale, 1)); transform-origin: top left; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { background: #fff; color-scheme: light; margin: 0; padding: 0; width: 210mm; height: 297mm; }
+    .screen-only { display: none !important; }
+    .site-layout, .preview-panel, .preview-stage, .preview-paper { display: block; width: 210mm; margin: 0; padding: 0; }
+    .preview-paper { height: 297mm; aspect-ratio: auto; box-shadow: none; }
   }
   .ps-top { height: 95mm; flex-shrink: 0; min-height: 0; display: flex; flex-direction: column; border-bottom: 1.5px solid #333; padding-bottom: 4px; }
   .ps-date-row { display: flex; align-items: stretch; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 4px; flex-shrink: 0; }
@@ -89,11 +125,11 @@
   .ps-il { font-size: 7pt; letter-spacing: .1em; color: #999; text-transform: uppercase; }
   .ps-iline { border-bottom: 1px solid #ccc; height: 22px; }
   .ps-news-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .ps-news-list { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-  .ps-news-list li { flex: 1; border-bottom: 1px dotted #ddd; padding: 1mm 0; font-size: 9pt; line-height: 1.25; overflow-wrap: anywhere; }
-  .ps-news-list li:last-child { border-bottom: 0; }
+  .ps-news-list { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0 3mm; margin: 0; padding: 0; list-style: none; }
+  .ps-news-list li { min-width: 0; overflow: hidden; border-bottom: 1px dotted #ddd; padding: 1.2mm 0; font-size: 8pt; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .ps-news-list a { text-decoration: none; }
-  .ps-news-list small { display: block; font-size: 7pt; color: #555; }
+  .ps-news-list small { display: block; margin-top: 1mm; font-size: 7pt; font-weight: 400; color: #555; }
+  .ps-news-excerpt { margin: 0.7mm 0 0; font-size: 7pt; line-height: 1.35; font-weight: 400; }
   .ps-news-status { margin: 2mm 0; color: #555; font-size: 9pt; }
 
   .ps-bottom {
@@ -134,6 +170,7 @@
   .ps-wdi-text { font-size: 8pt; line-height: 1.4; color: #333; }
   .ps-wdi-flower { margin-top: 6px; padding-top: 5px; border-top: 1px dotted #ccc; font-size: 8pt; color: #333; }
   .ps-print-credit { margin: 6px 0 0; color: #555; font-size: 7pt; }
+  .ps-brand { position: absolute; bottom: 4mm; left: 0; right: 0; margin: 0; text-align: center; color: #555; font-size: 7pt; letter-spacing: .08em; }
   .ps-cw { flex: 1; display: flex; gap: 6px; min-height: 0; }
   .ps-cm { flex: 1; display: flex; flex-direction: column; }
   .ps-ct { font-size: 7.5pt; font-weight: bold; color: #555; text-align: center; margin-bottom: 2px; }
@@ -147,45 +184,65 @@
 </head>
 <body>
 
-<main class="screen-only">
-  <h1>朝のブリーフィング</h1>
-  <p class="date" id="dateHeader"></p>
-  <p class="intro">予定、やること、振り返りをA4一枚に。印刷して手書きで使えます。</p>
-  <button class="big" type="button" id="printBtn">A4で印刷する</button>
-  <p class="hint">印刷画面からPDFとして保存できます。</p>
-  <details class="news-settings">
-    <summary>ニュースの配信元を設定</summary>
-    <label for="feedUrls">RSS・AtomのURL（1行に1件、最大5件）</label>
-    <textarea id="feedUrls" rows="3" spellcheck="false" autocomplete="off" aria-describedby="feedHelp"></textarea>
-    <button id="refreshNews" type="button">設定を保存して取得</button>
-    <button id="resetNews" type="button">初期設定に戻す</button>
-    <p id="feedHelp" class="hint">空欄で保存するとURLからの取得を停止します。直接取得できない場合は、保存済みのRSS・Atomファイルを読み込めます。</p>
-    <label for="feedFile">RSS・Atomファイルを読み込む</label>
-    <input id="feedFile" type="file" accept=".rss,.rdf,.atom,.xml,application/xml,application/rss+xml,application/atom+xml">
-  </details>
-  <p class="hint" id="newsStatus" role="status"></p>
-  <ul id="newsPreview" class="news-preview" aria-label="ニュースの見出し" hidden></ul>
-  <nav class="resources" aria-label="参考リンク">
-    <a id="dayLink" href="https://ja.wikipedia.org/" target="_blank" rel="noopener noreferrer">今日は何の日（Wikipedia）</a>
-  </nav>
-  <details class="use-notice">
-    <summary>利用案内とプライバシー</summary>
-    <p>このツールは登録不要で無料です。作成した用紙は、ご家庭や職場などで印刷・共有できます。</p>
-    <p>ニュースはブラウザから設定した配信元へ直接取得します。配信元にはアクセス時のIPアドレスなどが伝わります。RSSのURL設定はこのブラウザに保存し、見出しと読み込んだファイルはアプリ運営者へ送信しません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
-    <p>初期設定のニュースは<a href="https://www.city.osaka.lg.jp/main/site_policy/0000000148.html">大阪市のRSS</a>（CC BY）の見出しを抜粋しています。追加した配信元の見出しを含む用紙を共有するときは、その配信元の利用条件に従ってください。</p>
-    <p>印刷用紙に表示する日本の祝日・休日（2026年・2027年）は、<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府「国民の祝日について」</a>をもとに編集しています。季節の花と花言葉は一例です。</p>
-  </details>
-  <footer class="site-footer">ODD Design</footer>
+<main class="site-layout">
+  <header class="site-header screen-only">
+    <h1>朝のブリーフィング</h1>
+    <p class="date" id="dateHeader"></p>
+  </header>
+  <figure class="preview-panel" aria-labelledby="previewHeading">
+    <figcaption class="preview-heading screen-only" id="previewHeading">印刷プレビュー <span>A4・縦</span></figcaption>
+    <div class="preview-stage">
+      <div class="preview-paper" id="previewPaper">
+        <div class="print-sheet" id="printSheet"></div>
+      </div>
+    </div>
+  </figure>
+  <section class="controls screen-only" aria-labelledby="printHeading">
+    <h2 id="printHeading">今日の一枚を印刷</h2>
+    <p class="intro">ニュースと、手書きの予定・やること・振り返りを一枚に。</p>
+    <button class="big" type="button" id="printBtn">A4で印刷する</button>
+    <p class="hint">印刷画面からPDFとして保存できます。</p>
+    <section class="news-settings" aria-labelledby="newsHeading">
+      <h2 id="newsHeading">ニュースの配信元</h2>
+      <div id="presetOptions" class="preset-options" aria-label="RSSプリセット"></div>
+      <details class="custom-fields">
+        <summary>URLを編集・ファイルを読み込む</summary>
+        <label for="feedUrls">RSS・AtomのURL（1行に1件、最大5件）</label>
+        <textarea id="feedUrls" rows="3" spellcheck="false" autocomplete="off" aria-describedby="feedHelp"></textarea>
+        <button id="refreshNews" type="button">設定を保存して取得</button>
+        <button id="resetNews" type="button">初期設定に戻す</button>
+        <p id="feedHelp" class="hint">空欄で保存するとURLからの取得を停止します。直接取得できない場合は、保存済みのRSS・Atomファイルを読み込めます。</p>
+        <label for="feedFile">RSS・Atomファイルを読み込む</label>
+        <input id="feedFile" type="file" accept=".rss,.rdf,.atom,.xml,application/xml,application/rss+xml,application/atom+xml">
+      </details>
+      <p class="hint" id="newsStatus" role="status"></p>
+    </section>
+    <nav class="resources" aria-label="参考リンク">
+      <a id="dayLink" href="https://ja.wikipedia.org/" target="_blank" rel="noopener noreferrer">今日は何の日（Wikipedia）</a>
+    </nav>
+    <details class="use-notice">
+      <summary>利用案内とプライバシー</summary>
+      <p>このツールは登録不要で無料です。作成した用紙は、ご家庭や職場などで印刷・共有できます。</p>
+      <p>ニュースはブラウザから設定した配信元へ直接取得します。配信元にはアクセス時のIPアドレスなどが伝わります。RSSのURL設定はこのブラウザに保存し、見出しと読み込んだファイルはアプリ運営者へ送信しません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
+      <p>全国向けプリセットは<a href="https://xml.kishou.go.jp/xmlpull">気象庁の公開フィード</a>を利用しています。印刷には見出しと本文の一部を抜粋しています。追加した配信元の見出しを含む用紙を共有するときは、その配信元の利用条件に従ってください。</p>
+      <p>印刷用紙に表示する日本の祝日・休日（2026年・2027年）は、<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府「国民の祝日について」</a>をもとに編集しています。季節の花と花言葉は一例です。</p>
+    </details>
+  </section>
+  <footer class="site-footer screen-only">ODD Design</footer>
 </main>
 
-<div class="print-sheet" id="printSheet"></div>
-
 <script>
-const DEFAULT_FEED = 'https://www.city.osaka.lg.jp/main/rss/rss_new.xml';
-const OSAKA_POLICY = 'https://www.city.osaka.lg.jp/main/site_policy/0000000148.html';
-const FEED_KEY = 'daily-briefing-feed-urls';
+const LEGACY_FEED = 'https://www.city.osaka.lg.jp/main/rss/rss_new.xml';
+const LEGACY_FEED_KEY = 'daily-briefing-feed-urls';
+const FEED_KEY = 'daily-briefing-feed-urls-v2';
+const JMA_SOURCE = 'https://xml.kishou.go.jp/xmlpull';
+const FEED_PRESETS = [
+  { label: '全国の天気', url: 'https://www.data.jma.go.jp/developer/xml/feed/regular.xml', titles: /^(全般|全国|地方季節予報|府県天気概況|府県週間天気予報)/ },
+  { label: '全国の地震・火山', url: 'https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml' }
+];
+const DEFAULT_FEED = FEED_PRESETS[0].url;
 const MAX_FEEDS = 5;
-const MAX_HEADLINES = 6;
+const MAX_HEADLINES = 9;
 const MAX_XML_SIZE = 2_000_000;
 const feedUrls = document.getElementById('feedUrls');
 const feedFile = document.getElementById('feedFile');
@@ -211,7 +268,7 @@ function readText(element, name) {
   return childrenNamed(element, name)[0]?.textContent.trim() || '';
 }
 
-function parseFeed(xml, baseUrl, sourceName, isDefault = false) {
+function parseFeed(xml, baseUrl, sourceName, feedUrl) {
   const parsed = new DOMParser().parseFromString(xml, 'application/xml');
   const root = parsed.documentElement;
   if (!['rss', 'RDF', 'feed'].includes(root.localName) || parsed.querySelector('parsererror')) {
@@ -221,17 +278,23 @@ function parseFeed(xml, baseUrl, sourceName, isDefault = false) {
   const channel = childrenNamed(root, 'channel')[0] || root;
   const atom = root.localName === 'feed';
   const container = root.localName === 'rss' ? channel : root;
-  const source = isDefault ? '大阪市（CC BY）' : (readText(channel, 'title') || sourceName).slice(0, 80);
+  const preset = FEED_PRESETS.find(option => option.url === feedUrl);
+  const source = preset ? '気象庁' : (readText(channel, 'title') || sourceName).slice(0, 80);
+  const sourceLink = preset ? JMA_SOURCE : feedUrl === LEGACY_FEED
+    ? 'https://www.city.osaka.lg.jp/main/site_policy/0000000148.html' : undefined;
 
   return childrenNamed(container, atom ? 'entry' : 'item').map(entry => {
     const title = readText(entry, 'title').replace(/\s+/g, ' ');
+    const content = preset ? readText(entry, 'content').replace(/\s+/g, ' ') : '';
+    const heading = content.match(/^【([^】]+)】/)?.[1];
+    const excerpt = heading ? content.slice(heading.length + 2).trim() : content;
     const atomLink = childrenNamed(entry, 'link').find(link => [null, 'alternate'].includes(link.getAttribute('rel')));
     const href = atom ? atomLink?.getAttribute('href') : readText(entry, 'link');
     const link = href ? getWebUrl(href, baseUrl)?.href : undefined;
     const date = Date.parse(readText(entry, 'pubDate') || readText(entry, 'published')
       || readText(entry, 'updated') || readText(entry, 'date'));
-    return { title, source, link, date, sourceLink: isDefault ? OSAKA_POLICY : undefined };
-  }).filter(item => item.title);
+    return { title, heading, excerpt, source, link, date, sourceLink };
+  }).filter(item => item.title && (!preset?.titles || preset.titles.test(item.title)));
 }
 
 function newsLabel(text, href) {
@@ -245,15 +308,25 @@ function newsLabel(text, href) {
   return label;
 }
 
+function shortenText(text, maxLength) {
+  return text.length > maxLength ? text.slice(0, maxLength - 1) + '…' : text;
+}
+
 function renderNews(list) {
-  const print = list.classList.contains('ps-news-list');
   list.replaceChildren();
   for (const item of newsItems) {
     const row = document.createElement('li');
-    const title = print && item.title.length > 100 ? item.title.slice(0, 99) + '…' : item.title;
+    const title = item.heading || item.title;
     const credit = document.createElement('small');
-    credit.append(' ', newsLabel(item.source, item.sourceLink));
-    row.append(newsLabel(title, item.link), credit);
+    credit.append(newsLabel(item.source, item.sourceLink));
+    row.append(newsLabel(shortenText(title, 75), item.link));
+    if (item.excerpt) {
+      const excerpt = document.createElement('p');
+      excerpt.className = 'ps-news-excerpt';
+      excerpt.textContent = shortenText(item.excerpt, 80);
+      row.append(excerpt);
+    }
+    row.append(credit);
     list.append(row);
   }
 }
@@ -267,15 +340,13 @@ function setNewsStatus(message, busy = false) {
 function updateNews(items, message, busy = false) {
   const seen = new Set();
   newsItems = items.sort((a, b) => (b.date || 0) - (a.date || 0)).filter(item => {
-    const key = item.link || item.title;
+    const key = item.sourceLink === JMA_SOURCE
+      ? [item.title, item.heading, item.excerpt].join('|') : item.link || item.title;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   }).slice(0, MAX_HEADLINES);
   setNewsStatus(message, busy);
-  const preview = document.getElementById('newsPreview');
-  renderNews(preview);
-  preview.hidden = newsItems.length === 0;
   refreshBriefing();
 }
 
@@ -290,7 +361,7 @@ async function fetchFeed(url, signal) {
   if (!response.ok) throw new Error('RSSの取得に失敗しました。');
   const xml = await response.text();
   if (xml.length > MAX_XML_SIZE) throw new Error('RSSのサイズが上限を超えました。');
-  return parseFeed(xml, response.url || url.href, url.hostname, url.href === DEFAULT_FEED);
+  return parseFeed(xml, response.url || url.href, url.hostname, url.href);
 }
 
 async function fetchNews(save = false) {
@@ -304,6 +375,9 @@ async function fetchNews(save = false) {
   }
 
   const request = startNewsRequest();
+  for (const button of presetOptions.children) {
+    button.setAttribute('aria-pressed', String(urls.length === 1 && urls[0].href === button.dataset.feed));
+  }
   let storageNote = '';
   if (save) {
     try { localStorage.setItem(FEED_KEY, urls.map(url => url.href).join('\n')); }
@@ -329,6 +403,19 @@ async function fetchNews(save = false) {
   updateNews(items, messages.join(' ') + storageNote);
 }
 
+const presetOptions = document.getElementById('presetOptions');
+for (const preset of FEED_PRESETS) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = preset.label;
+  button.dataset.feed = preset.url;
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => {
+    feedUrls.value = preset.url;
+    fetchNews(true);
+  });
+  presetOptions.append(button);
+}
 document.getElementById('refreshNews').addEventListener('click', () => fetchNews(true));
 document.getElementById('resetNews').addEventListener('click', () => {
   feedUrls.value = DEFAULT_FEED;
@@ -344,6 +431,7 @@ feedFile.addEventListener('change', async () => {
     if (file.size > MAX_XML_SIZE) throw new Error('2 MB以下のRSS・Atomファイルを選んでください。');
     const items = parseFeed(await file.text(), undefined, file.name);
     if (activeRequest !== request) return;
+    for (const button of presetOptions.children) button.setAttribute('aria-pressed', 'false');
     updateNews(items, items.length ? 'ファイルの見出しをA4に印刷できます。' : 'ファイルに見出しはありません。');
   } catch (error) {
     if (activeRequest === request) updateNews([], error.message);
@@ -406,7 +494,6 @@ function buildWhatDayHtml(date) {
     <div class="ps-wdi-text">${holidayLabel}</div>
     <div class="ps-wdi-flower">季節の花　${flower}「${meaning}」</div>
     <p class="ps-print-credit">祝日・休日の出典：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府</a>（2026–2027年）</p>
-    <p class="ps-print-credit">ODD Design</p>
   `;
 }
 
@@ -499,6 +586,7 @@ function buildPrintSheet(d) {
         ${buildCalendarHtml(d)}
       </div>
     </div>
+    <p class="ps-brand">ODD Design</p>
   `;
   const printNews = document.querySelector('.ps-news-list');
   if (printNews) renderNews(printNews);
@@ -518,9 +606,19 @@ printButton.addEventListener('click', () => {
 });
 window.addEventListener('focus', refreshBriefing);
 window.addEventListener('beforeprint', refreshBriefing);
+
+const previewPaper = document.getElementById('previewPaper');
+const printSheet = document.getElementById('printSheet');
+function resizePreview() {
+  const width = previewPaper.getBoundingClientRect().width;
+  if (width > 0) previewPaper.style.setProperty('--preview-scale', width / printSheet.offsetWidth);
+}
+new ResizeObserver(resizePreview).observe(previewPaper);
+resizePreview();
 refreshBriefing();
 try {
-  feedUrls.value = localStorage.getItem(FEED_KEY) ?? DEFAULT_FEED;
+  const legacy = localStorage.getItem(LEGACY_FEED_KEY);
+  feedUrls.value = localStorage.getItem(FEED_KEY) ?? (legacy === LEGACY_FEED ? null : legacy) ?? DEFAULT_FEED;
 } catch {
   feedUrls.value = DEFAULT_FEED;
 }

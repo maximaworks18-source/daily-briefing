@@ -46,6 +46,7 @@
   .date { color: var(--text-dim); margin: 0 0 24px; }
   .intro { margin: 0 0 24px; }
   button.big { background: #a74326; color: #fff; border: none; border-radius: 12px; padding: 16px 24px; font: inherit; font-weight: 600; cursor: pointer; font-size: 1.15rem; width: 100%; }
+  button.big:disabled { opacity: 0.65; cursor: wait; }
   .hint, .site-footer { font-size: 0.875rem; color: var(--text-dim); }
   .news-settings { text-align: left; padding: 12px 0; margin-top: 20px; border-block: 1px solid var(--border); }
   .news-settings summary { cursor: pointer; font-weight: 600; }
@@ -87,14 +88,13 @@
   .ps-intention { flex: 1; padding-left: 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
   .ps-il { font-size: 7pt; letter-spacing: .1em; color: #999; text-transform: uppercase; }
   .ps-iline { border-bottom: 1px solid #ccc; height: 22px; }
-  .ps-notes { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .ps-note-lines { flex: 1; display: grid; grid-template-rows: repeat(7, 1fr); gap: 0; }
-  .ps-note-line { border-bottom: 1px solid #e5e5e5; }
-  .ps-note-line:last-child { border-bottom: 0; }
-  .ps-news-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2mm 4mm; margin: 0 0 2mm; padding: 0; list-style: none; }
-  .ps-news-list li { border-bottom: 1px dotted #ddd; padding-bottom: 1mm; font-size: 8pt; line-height: 1.25; overflow-wrap: anywhere; }
+  .ps-news-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .ps-news-list { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .ps-news-list li { flex: 1; border-bottom: 1px dotted #ddd; padding: 1mm 0; font-size: 9pt; line-height: 1.25; overflow-wrap: anywhere; }
+  .ps-news-list li:last-child { border-bottom: 0; }
   .ps-news-list a { text-decoration: none; }
   .ps-news-list small { display: block; font-size: 7pt; color: #555; }
+  .ps-news-status { margin: 2mm 0; color: #555; font-size: 9pt; }
 
   .ps-bottom {
     height: 190mm; flex-shrink: 0; min-height: 0; padding-top: 5px; padding-bottom: 8mm;
@@ -190,6 +190,7 @@ const MAX_XML_SIZE = 2_000_000;
 const feedUrls = document.getElementById('feedUrls');
 const feedFile = document.getElementById('feedFile');
 const newsStatus = document.getElementById('newsStatus');
+const printButton = document.getElementById('printBtn');
 let activeRequest;
 let newsItems = [];
 
@@ -257,7 +258,13 @@ function renderNews(list) {
   }
 }
 
-function updateNews(items, message) {
+function setNewsStatus(message, busy = false) {
+  newsStatus.textContent = message;
+  printButton.disabled = busy;
+  printButton.textContent = busy ? 'ニュースを取得中…' : 'A4で印刷する';
+}
+
+function updateNews(items, message, busy = false) {
   const seen = new Set();
   newsItems = items.sort((a, b) => (b.date || 0) - (a.date || 0)).filter(item => {
     const key = item.link || item.title;
@@ -265,7 +272,7 @@ function updateNews(items, message) {
     seen.add(key);
     return true;
   }).slice(0, MAX_HEADLINES);
-  newsStatus.textContent = message;
+  setNewsStatus(message, busy);
   const preview = document.getElementById('newsPreview');
   renderNews(preview);
   preview.hidden = newsItems.length === 0;
@@ -291,7 +298,8 @@ async function fetchNews(save = false) {
   const urls = [...new Set(lines)].map(line => getWebUrl(line));
   if (urls.length > MAX_FEEDS || urls.some(url => url?.protocol !== 'https:')) {
     startNewsRequest();
-    newsStatus.textContent = 'HTTPSのRSS・Atom URLを1行に1件、最大5件まで入力してください。';
+    setNewsStatus('HTTPSのRSS・Atom URLを1行に1件、最大5件まで入力してください。');
+    refreshBriefing();
     return;
   }
 
@@ -306,7 +314,7 @@ async function fetchNews(save = false) {
     return;
   }
 
-  updateNews([], 'ニュースを取得中…');
+  updateNews([], 'ニュースを取得中…', true);
   const timer = setTimeout(() => request.abort(), 6500);
   const results = await Promise.allSettled(urls.map(url => fetchFeed(url, request.signal)));
   clearTimeout(timer);
@@ -331,13 +339,14 @@ feedFile.addEventListener('change', async () => {
   feedFile.value = '';
   if (!file) return;
   const request = startNewsRequest();
+  updateNews([], 'ファイルを読み込み中…', true);
   try {
     if (file.size > MAX_XML_SIZE) throw new Error('2 MB以下のRSS・Atomファイルを選んでください。');
     const items = parseFeed(await file.text(), undefined, file.name);
     if (activeRequest !== request) return;
     updateNews(items, items.length ? 'ファイルの見出しをA4に印刷できます。' : 'ファイルに見出しはありません。');
   } catch (error) {
-    if (activeRequest === request) newsStatus.textContent = error.message;
+    if (activeRequest === request) updateNews([], error.message);
   }
 });
 
@@ -457,10 +466,9 @@ function buildPrintSheet(d) {
           <div class="ps-iline"></div>
         </div>
       </div>
-      <div class="ps-notes">
-        ${newsItems.length ? '<div class="ps-lbl">ニュース</div><ul class="ps-news-list"></ul>' : ''}
-        <div class="ps-lbl">メモ</div>
-        <div class="ps-note-lines">${'<div class="ps-note-line"></div>'.repeat(newsItems.length ? 3 : 7)}</div>
+      <div class="ps-news-area">
+        <div class="ps-lbl">ニュース</div>
+        ${newsItems.length ? '<ul class="ps-news-list"></ul>' : '<p class="ps-news-status"></p>'}
       </div>
     </div>
     <div class="ps-bottom">
@@ -494,6 +502,8 @@ function buildPrintSheet(d) {
   `;
   const printNews = document.querySelector('.ps-news-list');
   if (printNews) renderNews(printNews);
+  const printStatus = document.querySelector('.ps-news-status');
+  if (printStatus) printStatus.textContent = newsStatus.textContent;
 }
 
 function refreshBriefing() {
@@ -502,7 +512,7 @@ function refreshBriefing() {
   buildPrintSheet(today);
 }
 
-document.getElementById('printBtn').addEventListener('click', () => {
+printButton.addEventListener('click', () => {
   refreshBriefing();
   window.print();
 });

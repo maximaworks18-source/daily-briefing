@@ -74,6 +74,7 @@
     font: inherit; font-weight: 650; cursor: pointer; width: 100%;
   }
   button.big:disabled { opacity: 0.65; cursor: wait; }
+  #pngBtn { margin-top: 14px; background: var(--card); color: var(--text); border: 1px solid var(--border); }
   .hint, .site-footer { font-size: 0.875rem; color: var(--text-dim); }
   .news-settings { text-align: left; padding: 12px 0; margin-top: 20px; border-block: 1px solid var(--border); }
   .news-settings summary { cursor: pointer; font-weight: 600; }
@@ -211,9 +212,10 @@
     <h2 id="printHeading">今日の一枚を印刷</h2>
     <p class="intro">ニュースと、手書きの予定・やること・振り返りを一枚に。</p>
     <button class="big" type="button" id="printBtn">A4で印刷する</button>
-    <p class="hint">印刷画面からPDFとして保存できます。</p>
+    <button class="big" type="button" id="pngBtn">PNGで保存する</button>
+    <p class="hint">印刷画面からPDFとして保存できます。PNGは今の紙面を画像で保存します。</p>
     <section class="topics-card" aria-labelledby="topicsHeading">
-      <h2 id="topicsHeading">今日の話題</h2>
+      <h2 id="topicsHeading">ニュース</h2>
       <ul id="topicPreview" hidden></ul>
       <p class="hint">今日の一問 <span id="topicQuestion"></span></p>
       <p class="hint" id="newsStatus" role="status"></p>
@@ -242,8 +244,8 @@
     <details class="use-notice">
       <summary>利用案内とプライバシー</summary>
       <p>このツールは登録不要で無料です。作成した用紙は、ご家庭や職場などで印刷・共有できます。</p>
-      <p>ニュースはブラウザから設定した配信元へ直接取得します。配信元にはアクセス時のIPアドレスなどが伝わります。RSSのURL設定はこのブラウザに保存し、見出しと読み込んだファイルはアプリ運営者へ送信しません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
-      <p>「日本語版Wikipediaでよく読まれた項目」は<a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/">Wikimediaの閲覧データ</a>をもとに、記事名・集計日・閲覧数を表示します。天気・地震は<a href="https://xml.kishou.go.jp/xmlpull">気象庁の公開フィード</a>を利用します。用紙を共有するときは配信元の利用条件に従ってください。</p>
+      <p>天気などの配信元は、ブラウザから直接取得します。その配信元にはアクセス時のIPアドレスなどが伝わります。Yahoo!ニュースの見出しは、サイト運営者が定期的に取得してこのサイト内に置いたものを表示するので、利用者のブラウザからYahoo!ニュースへはアクセスしません。RSSのURL設定はこのブラウザに保存し、読み込んだファイルはアプリ運営者へ送信しません。アクセス解析は設置していません。配信元のGitHub Pagesは、セキュリティのためアクセス時のIPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシー声明</a></p>
+      <p>Yahoo!ニュースの見出しは<a href="https://news.yahoo.co.jp/rss/topics/top-picks.xml">Yahoo!ニュースのRSS</a>から取得し、出典と元記事へのリンクを付けて表示します。天気は<a href="https://xml.kishou.go.jp/xmlpull">気象庁の公開フィード</a>を利用します。用紙を共有するときは配信元の利用条件に従ってください。</p>
       <p>印刷用紙に表示する日本の祝日・休日（2026年・2027年）は、<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府「国民の祝日について」</a>をもとに編集しています。季節の花と花言葉は一例です。</p>
     </details>
   </section>
@@ -253,23 +255,23 @@
 <script>
 const LEGACY_FEED = 'https://www.city.osaka.lg.jp/main/rss/rss_new.xml';
 const JMA_SOURCE = 'https://xml.kishou.go.jp/xmlpull';
-const TOPIC_SOURCE = 'https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/';
-const TOPIC_ID = 'wikipedia-topics';
-const TOPIC_API = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ja.wikipedia/all-access/';
+const NEWS_ID = 'prefetched-news';
+const NEWS_JSON_URL = 'news.json';
+const NEWS_SOURCE_LINK = 'https://news.yahoo.co.jp/rss/topics/top-picks.xml';
 const SOURCE_KEY = 'daily-briefing-sources-v3';
 const MAX_FEEDS = 5;
 const MAX_SAVED_FEEDS = 30;
 const MAX_HEADLINES = 9;
 const MAX_XML_SIZE = 2_000_000;
 const FEED_PRESETS = [
-  { label: '全国の天気', url: 'https://www.data.jma.go.jp/developer/xml/feed/regular.xml', titles: /^(全般|全国|地方季節予報|府県天気概況|府県週間天気予報)/ },
-  { label: '全国の地震・火山', url: 'https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml' }
+  { label: '全国の天気', url: 'https://www.data.jma.go.jp/developer/xml/feed/regular.xml', titles: /^(全般|全国|地方季節予報|府県天気概況|府県週間天気予報)/ }
 ];
 const BUILT_IN_SOURCES = [
-  { id: TOPIC_ID, label: '日本語版Wikipediaでよく読まれた項目' },
-  ...FEED_PRESETS.map(feed => ({ id: feed.url, label: feed.label })),
-  { id: LEGACY_FEED, label: '大阪市の新着情報' }
+  { id: NEWS_ID, label: 'Yahoo!ニュース トピックス（事前取得）' },
+  ...FEED_PRESETS.map(feed => ({ id: feed.url, label: feed.label }))
 ];
+// 初めて開いた人も、選ぶ前にそのまま使えるおすすめの組み合わせ。
+const DEFAULT_ACTIVE = [NEWS_ID, FEED_PRESETS[0].url];
 const TOPIC_QUESTIONS = [
   '最近、思いがけずハマったものは？', 'いま初めて観たかったと思う映画は？',
   '近所で誰かに教えたい場所は？', '季節が変わったと感じる瞬間は？',
@@ -285,7 +287,6 @@ const newsStatus = document.getElementById('newsStatus');
 const sourceStatus = document.getElementById('sourceStatus');
 const printButton = document.getElementById('printBtn');
 let activeRequest;
-let topicCache;
 let lastNewsDay;
 let newsItems = [];
 let settings = loadSourceSettings();
@@ -416,42 +417,23 @@ async function fetchFeed(url, signal) {
     .sort((a, b) => (b.date || 0) - (a.date || 0));
 }
 
-function calendarDay(date) {
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+// サイト内に事前取得して置いた見出しを読む。配信元のサーバーへは利用者のブラウザから直接アクセスしない。
+async function fetchPrefetchedNews(signal) {
+  const response = await fetch(NEWS_JSON_URL, { cache: 'no-cache', signal });
+  if (!response.ok) throw new Error('事前取得したニュースを読めませんでした。');
+  const data = await response.json();
+  const items = Array.isArray(data?.items) ? data.items : [];
+  return items.map(item => ({
+    title: typeof item.title === 'string' ? item.title : '',
+    link: getWebUrl(item.link)?.href,
+    date: Date.parse(item.date) || undefined,
+    source: 'Yahoo!ニュース',
+    sourceLink: NEWS_SOURCE_LINK
+  })).filter(item => item.title && item.link);
 }
 
-async function fetchTopics(signal) {
-  const day = calendarDay(new Date());
-  if (topicCache?.day === day) return topicCache.items;
-  for (const daysAgo of [1, 2, 3]) {
-    const date = new Date(day - daysAgo * 86_400_000);
-    const dateUrl = date.toISOString().slice(0, 10).replaceAll('-', '/');
-    const response = await fetch(TOPIC_API + dateUrl, { credentials: 'omit', referrerPolicy: 'no-referrer', signal });
-    if (response.status === 404) continue;
-    if (!response.ok) throw new Error('Wikipediaの閲覧データを取得できませんでした。');
-    const { items } = await response.json();
-    const dateLabel = `${date.getUTCMonth() + 1}/${date.getUTCDate()}集計`;
-    const articles = items?.[0]?.articles || [];
-    const seen = new Set();
-    const topics = articles.filter(({article}) => {
-      if (typeof article !== 'string' || /^(メインページ$|[^:：]+[:：]|[0-9]+年(?:_|$)|[0-9]+月[0-9]+日$)/.test(article)) return false;
-      const key = article.replace(/_\([^)]*\)$/, '');
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }).slice(0, 6).map(({article, views}) => ({
-      title: article.replaceAll('_', ' '),
-      link: `https://ja.wikipedia.org/wiki/${encodeURIComponent(article)}`,
-      source: '日本語版Wikipedia',
-      sourceLink: TOPIC_SOURCE,
-      topicDetail: `${dateLabel}・${Number(views).toLocaleString('ja-JP')}回閲覧`
-    }));
-    if (topics.length) {
-      topicCache = { day, items: topics };
-      return topics;
-    }
-  }
-  return [];
+function calendarDay(date) {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 function loadSourceSettings() {
@@ -465,14 +447,14 @@ function loadSourceSettings() {
     const legacy = localStorage.getItem('daily-briefing-feed-urls-v2') ?? localStorage.getItem('daily-briefing-feed-urls');
     if (legacy !== null) {
       const previous = [...new Set(legacy.split(/\r?\n/).map(url => getWebUrl(url.trim())).filter(url => url?.protocol === 'https:').map(url => url.href))];
-      const active = previous.length && previous.length < MAX_FEEDS ? [TOPIC_ID, ...previous] : previous.slice(0, MAX_FEEDS);
+      const active = previous.length && previous.length < MAX_FEEDS ? [...DEFAULT_ACTIVE, ...previous] : previous.slice(0, MAX_FEEDS);
       const custom = previous.filter(url => !BUILT_IN_SOURCES.some(source => source.id === url));
       return { active, saved: custom };
     }
   } catch {
     // ブラウザの保存領域が無効でも、初期設定で使える。
   }
-  return { active: [TOPIC_ID], saved: [] };
+  return { active: [...DEFAULT_ACTIVE], saved: [] };
 }
 
 function saveSourceSettings() {
@@ -533,7 +515,7 @@ function renderSourceChoices() {
       line.append(remove);
     }
     choices.append(line);
-    if (source.id !== TOPIC_ID) {
+    if (source.id.startsWith('https://')) {
       const urlLine = document.createElement('li');
       urlLine.append(document.createTextNode(source.label), newsLabel(source.id, source.id));
       urls.append(urlLine);
@@ -545,14 +527,14 @@ async function fetchNews() {
   lastNewsDay = calendarDay(new Date());
   const request = startNewsRequest();
   if (!settings.active.length) {
-    updateNews([], '配信元を選ぶと話題を取得できます。');
+    updateNews([], '配信元を選ぶとニュースを取得できます。');
     return;
   }
 
-  updateNews([], '話題を取得中…', true);
+  updateNews([], 'ニュースを取得中…', true);
   const timer = setTimeout(() => request.abort(), 6500);
   const results = await Promise.allSettled(settings.active.map(id =>
-    id === TOPIC_ID ? fetchTopics(request.signal) : fetchFeed(new URL(id), request.signal)));
+    id === NEWS_ID ? fetchPrefetchedNews(request.signal) : fetchFeed(new URL(id), request.signal)));
   clearTimeout(timer);
   if (activeRequest !== request) return;
 
@@ -566,7 +548,7 @@ async function fetchNews() {
   }
   const failed = results.length - groups.length;
   const messages = [];
-  if (!items.length && !failed) messages.push('新着の話題はありません。');
+  if (!items.length && !failed) messages.push('新着のニュースはありません。');
   if (failed) messages.push(`${failed}件の配信元から取得できませんでした。RSSはURLやブラウザからの取得許可（CORS）を確認してください。`);
   updateNews(items, messages.join(' '));
 }
@@ -601,7 +583,7 @@ document.getElementById('refreshNews').addEventListener('click', fetchNews);
 document.getElementById('addFeed').addEventListener('click', addFeed);
 feedUrlInput.addEventListener('keydown', event => { if (event.key === 'Enter') addFeed(); });
 document.getElementById('resetNews').addEventListener('click', () => {
-  settings.active = [TOPIC_ID];
+  settings.active = [...DEFAULT_ACTIVE];
   sourceStatus.textContent = '';
   saveSourceSettings();
   renderSourceChoices();
@@ -739,8 +721,7 @@ function buildPrintSheet(d) {
         </div>
       </div>
       <div class="ps-news-area">
-        <div class="ps-lbl">今日の話題</div>
-        <p class="ps-topic-question">今日の一問　${topicQuestion(d)}</p>
+        <div class="ps-lbl">ニュース</div>
         ${newsItems.length ? '<ul class="ps-news-list"></ul>' : '<p class="ps-news-status"></p>'}
       </div>
     </div>
@@ -796,8 +777,58 @@ printButton.addEventListener('click', () => {
   refreshBriefing();
   window.print();
 });
+
+// 紙面（#printSheet）をそのままPNG画像として保存する。外部ライブラリは使わない。
+document.getElementById('pngBtn').addEventListener('click', async () => {
+  const button = document.getElementById('pngBtn');
+  button.disabled = true;
+  button.textContent = 'PNGを作成中…';
+  try {
+    refreshBriefing();
+    const sheet = document.getElementById('printSheet');
+    const widthPx = Math.round(210 / 25.4 * 96);
+    const heightPx = Math.round(297 / 25.4 * 96);
+    const css = Array.from(document.styleSheets).flatMap(sheet => {
+      try { return Array.from(sheet.cssRules).map(rule => rule.cssText); } catch { return []; }
+    }).join('\n');
+    const clone = sheet.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.setAttribute('style', 'transform:none;position:static;margin:0;');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${widthPx}" height="${heightPx}">`
+      + `<foreignObject width="100%" height="100%">`
+      + `<div xmlns="http://www.w3.org/1999/xhtml"><style>${css.replaceAll(']]>', ']] >')}</style>`
+      + new XMLSerializer().serializeToString(clone)
+      + `</div></foreignObject></svg>`;
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    const image = new Image();
+    await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = url; });
+    const scale = 300 / 96;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(widthPx * scale);
+    canvas.height = Math.round(heightPx * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('PNGを作成できませんでした。');
+    const today = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `daily-briefing-${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}.png`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  } catch {
+    newsStatus.textContent = 'PNGの作成に失敗しました。印刷からPDF保存も試せます。';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'PNGで保存する';
+  }
+});
 window.addEventListener('focus', () => {
-  if (lastNewsDay !== calendarDay(new Date()) && settings.active.includes(TOPIC_ID)) fetchNews();
+  if (lastNewsDay !== calendarDay(new Date())) fetchNews();
   else refreshBriefing();
 });
 window.addEventListener('beforeprint', refreshBriefing);

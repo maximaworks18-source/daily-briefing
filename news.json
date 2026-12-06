@@ -1,22 +1,22 @@
 {
+  "updated": "2026-12-06T01:52:17.649Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
-  "updated": "2026-12-05T23:58:52.484Z",
   "items": [
     {
-      "title": "九州-北陸 12月として異例の大雨",
-      "link": "https://news.yahoo.co.jp/pickup/6605194?source=rss",
-      "date": "Sat, 05 Dec 2026 22:45:23 GMT"
+      "title": "福岡県などに線状降水帯直前予測",
+      "link": "https://news.yahoo.co.jp/pickup/6605211?source=rss",
+      "date": "Sun, 06 Dec 2026 01:01:55 GMT"
     },
     {
-      "title": "元少佐の銃殺刑を執行 アメリカ軍",
-      "link": "https://news.yahoo.co.jp/pickup/6605196?source=rss",
-      "date": "Sat, 05 Dec 2026 23:03:10 GMT"
+      "title": "建設や医療にAI重点導入 政府案",
+      "link": "https://news.yahoo.co.jp/pickup/6605205?source=rss",
+      "date": "Sun, 06 Dec 2026 00:17:04 GMT"
     },
     {
-      "title": "飲食店オーナーを刺した疑い 逮捕",
-      "link": "https://news.yahoo.co.jp/pickup/6605191?source=rss",
-      "date": "Sat, 05 Dec 2026 22:31:28 GMT"
+      "title": "釣り禁止の橋から海転落 67歳死亡",
+      "link": "https://news.yahoo.co.jp/pickup/6605208?source=rss",
+      "date": "Sun, 06 Dec 2026 00:43:18 GMT"
     },
     {
       "title": "気球から落下し死亡 スタッフか",
@@ -29,19 +29,193 @@
       "date": "Sat, 05 Dec 2026 23:52:12 GMT"
     },
     {
-      "title": "条例違反の不動産広告 悩む自治体",
-      "link": "https://news.yahoo.co.jp/pickup/6605198?source=rss",
-      "date": "Sat, 05 Dec 2026 23:19:37 GMT"
+      "title": "老舗かまぼこ製造 倒産廃業相次ぐ",
+      "link": "https://news.yahoo.co.jp/pickup/6605203?source=rss",
+      "date": "Sun, 06 Dec 2026 00:23:04 GMT"
     },
     {
-      "title": "上田綺世 PKで公式戦3戦連続得点",
-      "link": "https://news.yahoo.co.jp/pickup/6605200?source=rss",
-      "date": "Sat, 05 Dec 2026 23:17:52 GMT"
+      "title": "走り込み増 工藤氏指揮の注目点は",
+      "link": "https://news.yahoo.co.jp/pickup/6605206?source=rss",
+      "date": "Sun, 06 Dec 2026 00:25:10 GMT"
     },
     {
-      "title": "映画VIVANT 評価が二分する背景",
-      "link": "https://news.yahoo.co.jp/pickup/6605195?source=rss",
-      "date": "Sat, 05 Dec 2026 22:47:03 GMT"
+      "title": "元広陵中井氏 一時家から出られず",
+      "link": "https://news.yahoo.co.jp/pickup/6605209?source=rss",
+      "date": "Sun, 06 Dec 2026 00:38:05 GMT"
     }
-  ]
+  ],
+  "sources": {
+    "yahoo": {
+      "source": "Yahoo!ニュース",
+      "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+      "items": [
+        {
+          "title": "福岡県などに線状降水帯直前予測",
+          "link": "https://news.yahoo.co.jp/pickup/6605211?source=rss",
+          "date": "Sun, 06 Dec 2026 01:01:55 GMT"
+        },
+        {
+          "title": "建設や医療にAI重点導入 政府案",
+          "link": "https://news.yahoo.co.jp/pickup/6605205?source=rss",
+          "date": "Sun, 06 Dec 2026 00:17:04 GMT"
+        },
+        {
+          "title": "釣り禁止の橋から海転落 67歳死亡",
+          "link": "https://news.yahoo.co.jp/pickup/6605208?source=rss",
+          "date": "Sun, 06 Dec 2026 00:43:18 GMT"
+        },
+        {
+          "title": "気球から落下し死亡 スタッフか",
+          "link": "https://news.yahoo.co.jp/pickup/6605193?source=rss",
+          "date": "Sat, 05 Dec 2026 22:43:57 GMT"
+        },
+        {
+          "title": "前橋のクマ 排水路出て人襲ったか",
+          "link": "https://news.yahoo.co.jp/pickup/6605204?source=rss",
+          "date": "Sat, 05 Dec 2026 23:52:12 GMT"
+        },
+        {
+          "title": "老舗かまぼこ製造 倒産廃業相次ぐ",
+          "link": "https://news.yahoo.co.jp/pickup/6605203?source=rss",
+          "date": "Sun, 06 Dec 2026 00:23:04 GMT"
+        },
+        {
+          "title": "走り込み増 工藤氏指揮の注目点は",
+          "link": "https://news.yahoo.co.jp/pickup/6605206?source=rss",
+          "date": "Sun, 06 Dec 2026 00:25:10 GMT"
+        },
+        {
+          "title": "元広陵中井氏 一時家から出られず",
+          "link": "https://news.yahoo.co.jp/pickup/6605209?source=rss",
+          "date": "Sun, 06 Dec 2026 00:38:05 GMT"
+        }
+      ]
+    },
+    "hatena": {
+      "source": "はてなブックマーク",
+      "sourceLink": "https://b.hatena.ne.jp/hotentry.rss",
+      "items": [
+        {
+          "title": "なぜ女児向け変身ヒロインは顔を晒し、男児向け変身ヒーローは仮面で覆うのか―「わたしじゃないわたし」の肯定｜どらすと／門倉整理",
+          "link": "https://note.com/dorasuto/n/n3114baad60f5",
+          "date": "",
+          "description": "男児向け変身ヒーローたちは、顔を隠すことが多いとされている。 それに対して、女児向け変身ヒロインは顔を丸出しにしがちなイメージがないだろうか？ 本考察ではその違いについて、少しだけ明らかにしてみたいと思う。 ↓本論の前作に当たる考察だけど、読まなくてもこの記事だけで全く大丈夫です。でも、読んでくれた..."
+        },
+        {
+          "title": "日系漫画は繁体字が使われる。なぜ簡体字の中国で、繁体字版が読まれるのか - 中華IT最新事情",
+          "link": "https://tamakino.hatenablog.com/entry/2026/12/04/080000",
+          "date": "",
+          "description": "中国でも日本の漫画が翻訳出版されているが、中国の原則である簡体字版ではなく繁体字版も多く出回り、愛好家は繁体字版を好む傾向がある。なぜ、繁体字版が好まれるのか、それには長い歴史があると萌娘ACG研究所が報じた。 中国人は繁体字を日本漫画から学ぶ 中国では大陸では簡体字が使われるが、香港、アモイ、台湾な..."
+        },
+        {
+          "title": "駄作とわかっていて観た映画に想像以上にキレて悲しくなってしまった話｜桐山",
+          "link": "https://note.com/kiriyama_lion/n/na358a6ca6c9e",
+          "date": "",
+          "description": "最近の私はエンタメにすこぶる恵まれていました。南極×Aマッソの『E.G.G.』でゲラゲラ笑い、Aoooの武道館公演に感激し、『夜衝3』でカルチャーの手練れ達×蓮見翔の掛け算を堪能し、映画『君の話』で出口夏希さんの可愛さに脳を焼かれ、snack miraiで月刊PAM宇都宮未来さんの麗しい訪問着姿に見惚れ、GIFTで解散を前にし..."
+        },
+        {
+          "title": "総裁選で「化粧が下手」と指摘、首相が資金管理団体からメイク費用など５７６万円支出と説明",
+          "link": "https://www.yomiuri.co.jp/politics/20261205-GYT1T00267/",
+          "date": "",
+          "description": "【読売新聞】 高市首相は５日、２０２５年に自身の資金管理団体からメイク費用などとして支出した計約５７６万円について、同年秋の自民党総裁選出馬に伴う費用だったと説明した。 首相は自身のＸ（旧ツイッター）で、総裁選の際に「化粧が下手過ぎ"
+        },
+        {
+          "title": "やばい、台湾で普通のマッサージ店だと思って入ったら皆めっちゃおっぱい出てる→実際紛らわしいが、台湾人に聞いた「そういう店とそうじゃない店の見分け方」が参考になる",
+          "link": "https://togetter.com/li/2779093",
+          "date": "",
+          "description": "雨宮留菜🌙日常と雑談(本人卍健全) @amemiyaluna_sub やばい台湾で普通のマッサージ店さんと思って入ったら メンズマッサージ店さんだ 値段同じだから分からなかった 皆様めっちゃおっぱい出てる お金払って奥行ってから気付いた だからなんか困ってたのかごめんなさいどうしよ 2026-12-04 16:33:01"
+        },
+        {
+          "title": "氷河期世代が会社にいないせいで、ゆとり世代以下も静かに死んでいる",
+          "link": "https://anond.hatelabo.jp/20261205204918",
+          "date": "",
+          "description": "氷河期世代が育っていないせいで、弊社の人材不足が深刻になっている https://anond.hatelabo.jp/20261204200600 読んだ。釣りだよね。釣りだとは思うんだけど、ゆとり世代からも氷河期世代に物申したいことがある。これはガチ。 あんたらが会社に存在していない、もしくはマネジメント経験を積んでいないせいで、今、我..."
+        }
+      ]
+    },
+    "zenn": {
+      "source": "Zenn",
+      "sourceLink": "https://zenn.dev/feed",
+      "items": [
+        {
+          "title": "Functional Vertical Slice Architecture というフロントエンドアーキテクチャのすすめ",
+          "link": "https://zenn.dev/imaimai17468/articles/c786a7991bc272",
+          "date": "Sat, 05 Dec 2026 02:59:20 GMT",
+          "description": "Reactをはじめとする現代のWebフロントエンドでは、宣言的なUI、状態管理の抽象化、サーバーサイドレンダリング、非同期処理の宣言的な制御など、アプリケーション開発者が直接記述する命令的な処理を減らす仕組みが発展してきました。 一方で、アプリケーションそのもののアーキテクチャについては、依然として多くの設計上の課題が存在します。 ある機能を変更するために、複数のディレクトリを横断する必要がある "
+        },
+        {
+          "title": "Skill / MCP と計測でたわむれる",
+          "link": "https://zenn.dev/google_cloud_jp/articles/8a7c677525092b",
+          "date": "Sat, 05 Dec 2026 01:00:16 GMT",
+          "description": "本記事は 2026 年 12 月現在 の仕様および google-adk v2.15.1 mcp v2.3.0 Gemini Enterprise Agent Platform（以降 Agent Platform）上の gemini-3.8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA で"
+        },
+        {
+          "title": "自分で作ったものをやめた話",
+          "link": "https://zenn.dev/genda_jp/articles/35b17f3aa32b76",
+          "date": "Fri, 04 Dec 2026 23:00:06 GMT",
+          "description": "おはこんばんにちは！ 株式会社GENDAのケンシロウです！ この記事は \"株式会社GENDA アドベントカレンダー2026 5日目\" の記事です。 散々作りました！という話をしましたが、 今回は作ったけどやめました。という話をします。 1.作成して今期やめたもの 2.やめた理由 3.作ることとやめること 4.まとめ Difyセルフホスト版 店舗のAP機の通信ログを受け取る監視基盤(昨年BTCONJ"
+        },
+        {
+          "title": "Claude Code のサブスクリプションで e2e を動かす",
+          "link": "https://zenn.dev/ubie_dev/articles/ec5badae9082af",
+          "date": "Fri, 04 Dec 2026 15:53:37 GMT",
+          "description": "この記事は e2e Advent Calendar の5日目です。 こんにちは！みんなテストしてますか！ 先日ご紹介した AIエージェント時代のE2E自動テストフレームワーク \"e2e\" ですが、動かすにはもちろんAIが必要になります。コマンド一発でセットアップ出来ます。早速やってみましょう。 ……おや？Claude Code が無いですね？ 実は、Claudeのサブスクリプションは外部のエージェ"
+        },
+        {
+          "title": "脆弱性判断AI Agentのおかげで安眠できる",
+          "link": "https://zenn.dev/wwwave/articles/9ceb0469e24c1e",
+          "date": "Fri, 04 Dec 2026 14:58:57 GMT",
+          "description": "連日、フレームワークやパッケージの様々な脆弱性が報告され、エンジニアは対応に追われていますね。PHPの脆弱性ではニュースになるほどで、自分もなんとなくドキドキしてあまり眠れませんでした。 そこで、脆弱性対応に関しての課題を解決するAI Agent作成し、運用を開始しましたので、紹介します。 毎日多くの脆弱性が公開されていますね。調べてみたら、脆弱性の報告数自体は6年で4.3倍増えているそうです。("
+        },
+        {
+          "title": "コーディングエージェントのハーネスは自作せよ（このように）",
+          "link": "https://zenn.dev/finatext/articles/5f8e8dc8a4bc41",
+          "date": "Fri, 04 Dec 2026 12:03:52 GMT",
+          "description": "ナウキャストCTOの隅田です。 コーディングエージェント周りで面白いトピックが社内にたくさんあり、何とか時間を確保して発信していかねばと思っています。いいね&ブクマしてもらえると私が発信に時間を使う理由がちゃんと出来るので、面白いと思って頂ければ是非お願いします！ 余談ですが、テックブログの執筆スタイルも変えることにしました。AIで生成された長大かつ均一的な文章が蔓延る世の中、個人としての思想/主"
+        }
+      ]
+    },
+    "qiita": {
+      "source": "Qiita",
+      "sourceLink": "https://qiita.com/popular-items/feed.atom",
+      "items": [
+        {
+          "title": "そろそろ Active Directory は終わりにしようか",
+          "link": "https://qiita.com/murasamelabo/items/df5879377310054004a7?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-04T17:35:58+09:00",
+          "description": "※こんなタイトルを付けましたが、オンプレミス Active Directory を終息して、Entra ID に移行しよう、という記事ではありません。 TL;DR Active Directory の各概念について、概要、詳細、実機での動きまでを説明するドキュメント「Ho..."
+        },
+        {
+          "title": "空気が重かったチームを、愚者のふりをして立て直した話",
+          "link": "https://qiita.com/shouheitakai/items/f7516da21b414cf67f8f?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-03T11:44:32+09:00",
+          "description": "はじめに 株式会社カオナビのアドベントカレンダー 3日目を担当する、高井です。 今年の1月から、僕は初めてチームリーダーになりました。そして、誰も話さない、空気の重いチームを作ってしまいました。そこから約1年。あの沈黙のチームが、「あったかいチーム」と言われるまでになりま..."
+        },
+        {
+          "title": "なぜパスキーは安全だと言われている？自分の言葉で説明できますか？",
+          "link": "https://qiita.com/TooMe/items/d7a8c1821456a5db8464?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-03T07:09:28+09:00",
+          "description": "はじめに 「個人情報流出のお知らせとお詫び」というメールが届いたり、どこかの会社から情報が漏洩したというニュースが流れてきたり。 毎日のように、どこかで情報漏洩が起きている気がします。 一方で最近は、Google や Apple、Microsoft のアカウントでログイン..."
+        },
+        {
+          "title": "脆弱性だらけのWebアプリをつくって、35種類の攻撃手法の解説本を書いた話",
+          "link": "https://qiita.com/tamura__246/items/2b402f8e4f9d6e16ac7a?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-03T17:31:57+09:00",
+          "description": "🐛この記事の概要 生成AIの普及により、攻撃の自動化や、AIを組み込んだアプリ特有の脆弱性が話題になることが増えてきました。そのような状況で、改めて脆弱性について調べている人も多いのではないかと思います。そして、こんなことを思うこともあるのではないでしょうか？ 「脆弱性に..."
+        },
+        {
+          "title": "エージェントの返答を「見て分かる」形で受け取る：VS Code の /html-preview と /vscode-ui、画面添付と Mark Up を整理した",
+          "link": "https://qiita.com/shahin0809/items/2719c0039c4e947cf05d?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-05T21:25:43+09:00",
+          "description": "はじめに こんにちは！一人アドカレ5日目のロホマン シャヒンです！ この記事は、次の2つの Advent Calendar 2026 の5日目です。 VS Code × GitHub Copilot × GitHub の DevOps Tips・最新アップデート検証 ..."
+        },
+        {
+          "title": "生成AIパスポートの取り方",
+          "link": "https://qiita.com/tou_kenichiro/items/5557ac77886d4e2e15fc?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-05T07:09:26+09:00",
+          "description": "この記事は SEIYU&amp;TRIAL Advent Calendar 2026 の 5 日目の記事です。 前日は@Plathさんの『心理学でプロジェクトチームを考える』という記事でした。 「テストは全部通ったのに、障害が起きた箇所はそもそもテスト対象に入っていなかった」という..."
+        }
+      ]
+    }
+  }
 }

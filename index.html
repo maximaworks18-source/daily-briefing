@@ -75,6 +75,9 @@
   }
   button.big:disabled { opacity: 0.65; cursor: wait; }
   #pngBtn { margin-top: 14px; background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .preset-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .preset-buttons button { font: inherit; font-size: 0.875rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+  .preset-buttons button:disabled { opacity: 0.55; cursor: default; }
   .hint, .site-footer { font-size: 0.875rem; color: var(--text-dim); }
   .news-settings { text-align: left; padding: 12px 0; margin-top: 20px; border-block: 1px solid var(--border); }
   .news-settings summary { cursor: pointer; font-weight: 600; }
@@ -224,6 +227,8 @@
       <h2 id="newsHeading">配信元を選ぶ</h2>
       <p class="hint">最大5件。選んだ配信元は次に開いたときも使われます。</p>
       <ul id="sourceChoices" class="source-list"></ul>
+      <p class="hint">おすすめプリセット（ボタン1つで追加）</p>
+      <div id="presetButtons" class="preset-buttons"></div>
       <button id="refreshNews" type="button">見出しを更新</button>
       <button id="resetNews" type="button">おすすめに戻す</button>
       <details class="custom-fields">
@@ -257,7 +262,13 @@ const LEGACY_FEED = 'https://www.city.osaka.lg.jp/main/rss/rss_new.xml';
 const JMA_SOURCE = 'https://xml.kishou.go.jp/xmlpull';
 const NEWS_ID = 'prefetched-news';
 const NEWS_JSON_URL = 'news.json';
-const NEWS_SOURCE_LINK = 'https://news.yahoo.co.jp/rss/topics/top-picks.xml';
+// 事前取得の配信元。news.json の sources のキーと対応する。
+const PREFETCHED_SOURCES = {
+  'prefetched-news': { key: 'yahoo', label: 'Yahoo!ニュース トピックス（事前取得）', source: 'Yahoo!ニュース', sourceLink: 'https://news.yahoo.co.jp/rss/topics/top-picks.xml' },
+  'prefetched-hatena': { key: 'hatena', label: 'はてなブックマーク 人気エントリー（事前取得）', source: 'はてなブックマーク', sourceLink: 'https://b.hatena.ne.jp/hotentry.rss' },
+  'prefetched-zenn': { key: 'zenn', label: 'Zenn 新着（事前取得）', source: 'Zenn', sourceLink: 'https://zenn.dev/feed' },
+  'prefetched-qiita': { key: 'qiita', label: 'Qiita 人気記事（事前取得）', source: 'Qiita', sourceLink: 'https://qiita.com/popular-items/feed.atom' }
+};
 const SOURCE_KEY = 'daily-briefing-sources-v3';
 const MAX_FEEDS = 5;
 const MAX_SAVED_FEEDS = 30;
@@ -267,7 +278,7 @@ const FEED_PRESETS = [
   { label: '全国の天気', url: 'https://www.data.jma.go.jp/developer/xml/feed/regular.xml', titles: /^(全般|全国|地方季節予報|府県天気概況|府県週間天気予報)/ }
 ];
 const BUILT_IN_SOURCES = [
-  { id: NEWS_ID, label: 'Yahoo!ニュース トピックス（事前取得）' },
+  ...Object.entries(PREFETCHED_SOURCES).map(([id, entry]) => ({ id, label: entry.label })),
   ...FEED_PRESETS.map(feed => ({ id: feed.url, label: feed.label }))
 ];
 // 初めて開いた人も、選ぶ前にそのまま使えるおすすめの組み合わせ。
@@ -327,7 +338,12 @@ function parseFeed(xml, baseUrl, sourceName, feedUrl) {
     const title = readText(entry, 'title').replace(/\s+/g, ' ');
     const content = preset ? readText(entry, 'content').replace(/\s+/g, ' ') : '';
     const heading = content.match(/^【([^】]+)】/)?.[1];
-    const excerpt = heading ? content.slice(heading.length + 2).trim() : content;
+    // 検索結果のように、見出しの下に概要を少し出すための抜粋。
+    const rawSummary = preset ? '' : (readText(entry, 'description') || readText(entry, 'summary') || readText(entry, 'content'));
+    const summary = rawSummary.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const excerpt = preset
+      ? (heading ? content.slice(heading.length + 2).trim() : content)
+      : (summary && summary !== title ? summary : '');
     const atomLink = childrenNamed(entry, 'link').find(link => [null, 'alternate'].includes(link.getAttribute('rel')));
     const href = atom ? atomLink?.getAttribute('href') : readText(entry, 'link');
     const link = href ? getWebUrl(href, baseUrl)?.href : undefined;
@@ -359,15 +375,18 @@ function renderNews(list) {
     const title = item.heading || item.title;
     const credit = document.createElement('small');
     credit.append(newsLabel(item.source, item.sourceLink));
-    if (item.topicDetail) credit.append(' · ' + item.topicDetail);
+    if (item.date) {
+      const date = new Date(item.date);
+      credit.append(` · ${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`);
+    }
     row.append(newsLabel(shortenText(title, 75), item.link));
+    row.append(credit);
     if (item.excerpt) {
       const excerpt = document.createElement('p');
       excerpt.className = 'ps-news-excerpt';
       excerpt.textContent = shortenText(item.excerpt, 80);
       row.append(excerpt);
     }
-    row.append(credit);
     list.append(row);
   }
 }
@@ -418,17 +437,20 @@ async function fetchFeed(url, signal) {
 }
 
 // サイト内に事前取得して置いた見出しを読む。配信元のサーバーへは利用者のブラウザから直接アクセスしない。
-async function fetchPrefetchedNews(signal) {
+async function fetchPrefetchedNews(signal, id) {
+  const entry = PREFETCHED_SOURCES[id];
   const response = await fetch(NEWS_JSON_URL, { cache: 'no-cache', signal });
   if (!response.ok) throw new Error('事前取得したニュースを読めませんでした。');
   const data = await response.json();
-  const items = Array.isArray(data?.items) ? data.items : [];
+  const group = data?.sources?.[entry.key] ?? (entry.key === 'yahoo' ? data : undefined);
+  const items = Array.isArray(group?.items) ? group.items : [];
   return items.map(item => ({
     title: typeof item.title === 'string' ? item.title : '',
     link: getWebUrl(item.link)?.href,
     date: Date.parse(item.date) || undefined,
-    source: 'Yahoo!ニュース',
-    sourceLink: NEWS_SOURCE_LINK
+    source: entry.source,
+    sourceLink: entry.sourceLink,
+    excerpt: typeof item.description === 'string' ? item.description : ''
   })).filter(item => item.title && item.link);
 }
 
@@ -462,6 +484,32 @@ function saveSourceSettings() {
     localStorage.setItem(SOURCE_KEY, JSON.stringify(settings));
   } catch {
     sourceStatus.textContent = 'このブラウザでは設定を保存できませんでした。';
+  }
+}
+
+function renderPresetButtons() {
+  const container = document.getElementById('presetButtons');
+  if (!container) return;
+  container.replaceChildren();
+  for (const [id, entry] of Object.entries(PREFETCHED_SOURCES)) {
+    if (id === NEWS_ID) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    const added = settings.active.includes(id);
+    button.textContent = (added ? '✓ ' : '＋ ') + entry.source;
+    button.disabled = added;
+    button.addEventListener('click', () => {
+      if (settings.active.length >= MAX_FEEDS) {
+        sourceStatus.textContent = '選べる配信元は5件までです。';
+        return;
+      }
+      settings.active = [...settings.active, id];
+      sourceStatus.textContent = '';
+      saveSourceSettings();
+      renderSourceChoices();
+      fetchNews();
+    });
+    container.append(button);
   }
 }
 
@@ -521,6 +569,7 @@ function renderSourceChoices() {
       urls.append(urlLine);
     }
   }
+  renderPresetButtons();
 }
 
 async function fetchNews() {
@@ -534,7 +583,7 @@ async function fetchNews() {
   updateNews([], 'ニュースを取得中…', true);
   const timer = setTimeout(() => request.abort(), 6500);
   const results = await Promise.allSettled(settings.active.map(id =>
-    id === NEWS_ID ? fetchPrefetchedNews(request.signal) : fetchFeed(new URL(id), request.signal)));
+    PREFETCHED_SOURCES[id] ? fetchPrefetchedNews(request.signal, id) : fetchFeed(new URL(id), request.signal)));
   clearTimeout(timer);
   if (activeRequest !== request) return;
 

@@ -1,17 +1,22 @@
 {
-  "updated": "2026-12-18T14:58:28.179Z",
+  "updated": "2026-12-18T19:42:00.015Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
   "items": [
     {
+      "title": "北海道三陸沖 後発巨大地震に注意",
+      "link": "https://news.yahoo.co.jp/pickup/6606752?source=rss",
+      "date": "Fri, 18 Dec 2026 16:21:10 GMT"
+    },
+    {
+      "title": "1週間程度 地震への備え再確認を",
+      "link": "https://news.yahoo.co.jp/pickup/6606753?source=rss",
+      "date": "Fri, 18 Dec 2026 16:01:24 GMT"
+    },
+    {
       "title": "北海道別海町で5強 津波心配なし",
       "link": "https://news.yahoo.co.jp/pickup/6606743?source=rss",
       "date": "Fri, 18 Dec 2026 13:08:08 GMT"
-    },
-    {
-      "title": "後発地震情報 発表するか精査開始",
-      "link": "https://news.yahoo.co.jp/pickup/6606744?source=rss",
-      "date": "Fri, 18 Dec 2026 13:34:33 GMT"
     },
     {
       "title": "中国がけん制 新安保3文書巡り",
@@ -34,11 +39,6 @@
       "date": "Fri, 18 Dec 2026 12:54:46 GMT"
     },
     {
-      "title": "DeNA度会 3200万円増で契約更改",
-      "link": "https://news.yahoo.co.jp/pickup/6606748?source=rss",
-      "date": "Fri, 18 Dec 2026 14:10:48 GMT"
-    },
-    {
       "title": "我が家・杉山契約解除 相方が言及",
       "link": "https://news.yahoo.co.jp/pickup/6606747?source=rss",
       "date": "Fri, 18 Dec 2026 14:03:23 GMT"
@@ -50,14 +50,19 @@
       "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
       "items": [
         {
+          "title": "北海道三陸沖 後発巨大地震に注意",
+          "link": "https://news.yahoo.co.jp/pickup/6606752?source=rss",
+          "date": "Fri, 18 Dec 2026 16:21:10 GMT"
+        },
+        {
+          "title": "1週間程度 地震への備え再確認を",
+          "link": "https://news.yahoo.co.jp/pickup/6606753?source=rss",
+          "date": "Fri, 18 Dec 2026 16:01:24 GMT"
+        },
+        {
           "title": "北海道別海町で5強 津波心配なし",
           "link": "https://news.yahoo.co.jp/pickup/6606743?source=rss",
           "date": "Fri, 18 Dec 2026 13:08:08 GMT"
-        },
-        {
-          "title": "後発地震情報 発表するか精査開始",
-          "link": "https://news.yahoo.co.jp/pickup/6606744?source=rss",
-          "date": "Fri, 18 Dec 2026 13:34:33 GMT"
         },
         {
           "title": "中国がけん制 新安保3文書巡り",
@@ -78,11 +83,6 @@
           "title": "ドブネズミを根絶 小笠原・平島",
           "link": "https://news.yahoo.co.jp/pickup/6606741?source=rss",
           "date": "Fri, 18 Dec 2026 12:54:46 GMT"
-        },
-        {
-          "title": "DeNA度会 3200万円増で契約更改",
-          "link": "https://news.yahoo.co.jp/pickup/6606748?source=rss",
-          "date": "Fri, 18 Dec 2026 14:10:48 GMT"
         },
         {
           "title": "我が家・杉山契約解除 相方が言及",
@@ -108,12 +108,6 @@
           "description": "家庭用冷蔵庫の部品の自主回収のお知らせ 令和8年12月18日、食品衛生法の規格不適合のおそれのある家庭用冷蔵庫の部品の冷蔵庫の事業者6社による自主回収の届出について、厚生労働省から発表がありました。事案の概要や安全性に関する情報は以下1.のとおりです。 自主回収の対象機種確認方法、問合せ窓口等の詳細につい..."
         },
         {
-          "title": "淫夢KINGで学ぶ中国共産党の歴史｜TEN",
-          "link": "https://note.com/tenfirefighter/n/na6f2aee38807",
-          "date": "",
-          "description": "はじめにこのNoteの元ネタはイキスギ日中友好さん（@yanikikanemoto）の「MAO ZEDONG｜【毛沢東×INMU KING】」です。 https://www.youtube.com/watch?v=XZZjrf4JA5M MAO ZEDONG(繁体字訳、解説付き） この動画の出来があまりに素晴らしかったので、動画の揶揄がどのような歴史背景につながっているのかを、ざっくりと解..."
-        },
-        {
           "title": "置き配盗難、原則補償ありません　国交省指針、責任明確化",
           "link": "https://www.47news.jp/15398271.html",
           "date": "",
@@ -126,10 +120,16 @@
           "description": "冬の夜、冷蔵庫を開けてドアポケットが真っ白な瓶で埋まっているのを見ると、なんとも言えない安心感と「あ、俺の人生そろそろ終わるな」という静かな幸福感に包まれる。 昔から日本酒は好きだったんだけど、ある日うっかりにごり酒の沼に足を取られてから、もう透明な酒だけじゃ満足できない体になってしまった。 だっ..."
         },
         {
-          "title": "モンティ・ホール問題、ドアを増やしたところでバカには分からない｜への字",
-          "link": "https://note.com/dododo371/n/n6e59c278a18c",
+          "title": "「部外の危険な活動」への参加、当面見合わせを指示　小泉防衛相 | 毎日新聞",
+          "link": "https://mainichi.jp/articles/20261218/k00/00m/010/212000c",
           "date": "",
-          "description": "第一章：モンティ・ホール問題とはどうせこれを見ている人なんてモンティ・ホール問題知っていると思うので雑な紹介を載せます。 プレーヤーの前に閉じた3つのドアがあって、 ・1つのドアの後ろには景品の新車が ・2つのドアの後ろには、はずれを意味するヤギ がいる。プレーヤーは新車のドアを当てたい。 プレーヤーが1..."
+          "description": "閣議後の記者会見を終え、委員会に臨む小泉進次郎防衛相＝国会内で2026年12月18日午前8時51分、平田明浩撮影 小泉進次郎防衛相は18日の衆院安全保障委員会で、陸上自衛隊員らによる「私的訓練」後に3等陸尉が死亡した事件を巡り、防衛省・陸自側から受けた3回の報告は、いずれもメールによるものだったと明らかにした。..."
+        },
+        {
+          "title": "イナダさん、イナダさんは湯豆腐をどう言う立ち位置で考えていますか。 主人が良質な昆布を貰ってきて、湯豆腐が食べたいとのリクエストがあり、作ったのです。 が、色々なレシピを見て思ったのが、夕御飯のおかずにはならない・・・？と。 なので、豆腐、ネギ、ちくわ、鶏牛蒡のすり身を入れた湯豆腐にしました。 思えば実家の湯豆腐は何でもありで、魚のあらや、冷蔵庫に余っていた白菜やネギ、葉物野菜に豚こまなんかも入っていて、それをめんつゆか味ポンで食べていたので。 湯豆腐のアイデンティティは何処・・・？と思いながら食べており",
+          "link": "https://mond.how/topics/o4dwooxvlmmil5z/2txrcot9yhe9drb",
+          "date": "",
+          "description": "イナダさん、イナダさんは湯豆腐をどう言う立ち位置で考えていますか。 主人が良質な昆布を貰ってきて、湯豆腐が食べたいとのリクエストがあり、作ったのです。 が、色々なレシピを見て思ったのが、夕御飯のおかずにはならない・・・？と。 なので、豆腐、ネギ、ちくわ、鶏牛蒡のすり身を入れた湯豆腐にしました。 思え..."
         }
       ]
     },
@@ -138,22 +138,28 @@
       "sourceLink": "https://zenn.dev/feed",
       "items": [
         {
+          "title": "Rustでホットリロードを実現する仕組みを追う",
+          "link": "https://zenn.dev/uniquevision/articles/e1509097c79e8d",
+          "date": "Fri, 18 Dec 2026 09:40:47 GMT",
+          "description": "Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします。 Rustでホットリロードを実現する、hot_lib_reloaderという開発用のツールが存在します。cargo"
+        },
+        {
           "title": "エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？",
           "link": "https://zenn.dev/karamage/books/bd6fad78f81c42",
           "date": "Fri, 18 Dec 2026 08:40:17 GMT",
           "description": "「Leanがすごいらしい」と聞いてLeanの公式サイトを開いたものの、数学記号や型理論の用語を見てあまりの敷居の高さにそっとタブを閉じた経験はないでしょうか。 本書は、TypeScriptやRust、Goなどで普段開発しているエンジニアのためのLean 4入門書です。純粋数学や圏論の知識は前提にしません。 Leanは、プログラミング言語であると同時に、書いた主張が正しいことを機械的に確かめる「定理"
         },
         {
+          "title": "Claude Code Projectsにすべての作業を移して、ターミナルでClaude Codeを起動しなくなった",
+          "link": "https://zenn.dev/atamaplus/articles/04f7cca0ef37b0",
+          "date": "Fri, 18 Dec 2026 08:03:09 GMT",
+          "description": "こんにちは！ atama plusのtakeiです。 最近、Claude CodeのProjectsがTeamプランでも使えるようになりました。2週間ほど使ってみてとても気に入り、Claude Codeでの作業はすべてProjectsに移しました。ターミナルでClaude Codeを起動することもなくなりました。もともとクラウドセッション（Claude Code on the web）をよく使って"
+        },
+        {
           "title": "AI駆動開発の認知負荷を下げるために自分がやっている工夫",
           "link": "https://zenn.dev/choimake/articles/ai-dev-cognitive-load-tips",
           "date": "Fri, 18 Dec 2026 04:25:45 GMT",
           "description": "こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です。 扱う情報の8割くらいがAIによって生成されており、人間が直接読むにはつらい量と粒度になっている タスクが常に100個ほど溜まっており、複数の実装やレビュー依頼を並列でさばかなければならない "
-        },
-        {
-          "title": "WebSocketのマスキングが必要な理由",
-          "link": "https://zenn.dev/chikina/articles/websocket-masking",
-          "date": "Fri, 18 Dec 2026 02:08:03 GMT",
-          "description": "WebSocketを勉強していて、クライアントからサーバーに送るデータはマスキングする必要があると知りました。 RFC 6455の5.1節を読んでみると、MUSTと書いてあってちょっと驚きました。 しかも、TLSを使っていてもマスキングは必須だそうです。 マスキングって何のためにするんでしょうか？ 5.1節から参照されている10.3節を読んでみると、途中のプロキシがWebSocketで送ったメッセ"
         },
         {
           "title": "大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化",
@@ -166,12 +172,6 @@
           "link": "https://zenn.dev/noetra_techblog/articles/8636c4606ff271",
           "date": "Fri, 18 Dec 2026 01:54:32 GMT",
           "description": "こんにちは、Noetraの大規模言語モデル開発部です。 Noetraでは、日本語に強く、実社会の課題解決に使える大規模言語モデル（LLM）の開発に取り組んでいます。Noetra-226Bの記事では、総パラメータ数226BのMoEモデルであるNoetra-226Bについて、事後学習と生成の高速化を紹介しました。本記事では、もう1つのモデルである総パラメータ数110BのDenseモデル（以下、Noet"
-        },
-        {
-          "title": "「お前のそれは絶対に売れない」個人開発をリリースしたら営業職の友達に2時間説教された話",
-          "link": "https://zenn.dev/yu_yukk_y/articles/9905be6b8956ef",
-          "date": "Fri, 18 Dec 2026 01:46:27 GMT",
-          "description": "先日MCP連携できる食材・レシピ管理アプリ「フリッジー」をリリースしました 🎉 食材・レシピ管理アプリは世の中に溢れているものの、自分が気にしているような レシピ(+ 献立)と在庫での食材の共通パラメータ化 動作が軽い AI連携できる id・パスワード方式以外の認証をサポートしている 辺りを満たすアプリに巡り会えなかったため、自分で作ってみたと言った感じです！ さて、そんなこんなで各所にリリース"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T15:50:54.394Z",
+  "updated": "2026-12-19T19:46:50.420Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
   "items": [
@@ -108,16 +108,10 @@
           "description": "コスパ、機能性、生活の質向上 はたして目的ありきの購買で本物の消費の高揚を味わえるのでしょうか？ ノンフライヤーで焼いた肉はステーキじゃない あなたは着る毛布に着られているだけだ 2026年のベストバイを紹介します デッサン用大顔面 これがあればいつでもデッサンに挑戦出来る 今のところ出番はないが持っている..."
         },
         {
-          "title": "若い男性の恋愛キャンセルは、無理ゲーへの正常な反応である｜台田レイジ",
-          "link": "https://note.com/taida_reizi/n/ndd09bd14fc3b",
+          "title": "“私的訓練”で自衛隊員死亡　“箝口令”か内部文書独自入手「回答差し控え」指示も　“隠蔽体質”現役自衛官が証言【報道特集】 | TBS NEWS DIG",
+          "link": "https://newsdig.tbs.co.jp/articles/-/3169825",
           "date": "",
-          "description": "ここ数年、風呂をサボる人たちが「風呂キャンセル界隈」と名乗り始めたと思ったら、いつのまにか「恋愛キャンセル界隈」まで現れた。 (余談だがこのnoteも昨日、風呂キャンしたまま寝たベッドの上で書いている) 「最近の若者は情けない」と嘆きたくなる人もいるだろうが、俺はまったく逆の見方をしている。今の恋愛は、..."
-        },
-        {
-          "title": "スーパーに行くたび、政治がまともじゃないと感じる。倹約したその先、日本にはどんな「食の形」が残っているのか",
-          "link": "https://www.huffingtonpost.jp/entry/story_jp_6b2319c3e4b0be1abaf0eed7",
-          "date": "",
-          "description": "スーパーに行くたび、政治がまともじゃないと感じる。倹約したその先、日本にはどんな「食の形」が残っているのか ライターの西森路代さんと白央篤司さんによる「食」をめぐるリレーコラム。今回は白央さんが、私たちの日々の「食」を支える「スーパー」から社会を見つめます。"
+          "description": "“私的な訓練”で自衛隊員が死亡した事件。毎日のように新事実が明らかになっていますが、隠蔽の意図はなかったのでしょうか。私たちは“箝口令”ともとれる内部文書を入手。さらに私的な訓練に参加したことのある…"
         },
         {
           "title": "「史上最大のコンピューター基盤の刷新」が始まった　Anthropicが新言語を公開 - AI新聞",
@@ -126,10 +120,16 @@
           "description": "米AI開発大手のAnthropicが、新しいプログラミング言語「Rattle」を公開した。AIがプログラムの大半を書く時代を想定したものだ。 米ベンチャーキャピタルのAndreessen Horowitz（a16z）でインフラ分野の投資を統括するMartin Casado氏は、これを受けて「あらゆるものを作り直す時が来た」とXに投稿した。 AIは既に、人..."
         },
         {
-          "title": "“私的訓練”で自衛隊員死亡　“箝口令”か内部文書独自入手「回答差し控え」指示も　“隠蔽体質”現役自衛官が証言【報道特集】 | TBS NEWS DIG",
-          "link": "https://newsdig.tbs.co.jp/articles/-/3169825",
+          "title": "ブルーアーカイブ ゲーム開発部だいぼうけん! 第44話 非常にダルいもういいわい (原作／ブルーアーカイブ　漫画／水あさと) | ガンガンONLINE",
+          "link": "https://www.ganganonline.com/title/1851/chapter/136754",
           "date": "",
-          "description": "“私的な訓練”で自衛隊員が死亡した事件。毎日のように新事実が明らかになっていますが、隠蔽の意図はなかったのでしょうか。私たちは“箝口令”ともとれる内部文書を入手。さらに私的な訓練に参加したことのある…"
+          "description": "購読無料・登録不要のwebマンガ雑誌! 「わたしの幸せな結婚」「私がモテないのはどう考えてもお前らが悪い!」「月刊少女野崎くん」「アホリズム」「転生賢者の異世界ライフ～第二の職業を得て、世界最強になりました～」など続々掲載"
+        },
+        {
+          "title": "Webアプリにすぐ組み込める小さな音声合成モデルを作りました！",
+          "link": "https://nyosegawa.com/posts/chibi-tts-and-chibi-yomi/",
+          "date": "",
+          "description": "こんにちは！株式会社Simulacraの逆瀬川ちゃん (@gyakuse) です！ この記事はSimulacraで公開していくchibiシリーズの1本目です。会社については会社をつくりました！！に書きました。 今日はWebアプリにすぐ組み込める小さな日本語の音声合成モデルchibi-ttsと、テキストの読みとアクセントを決めるモデルchibi-yomiを..."
         }
       ]
     },
@@ -137,6 +137,12 @@
       "source": "Zenn",
       "sourceLink": "https://zenn.dev/feed",
       "items": [
+        {
+          "title": "Ceph から学ぶストレージ入門",
+          "link": "https://zenn.dev/r4ynode/articles/ceph-storage-intro",
+          "date": "Sat, 19 Dec 2026 12:00:05 GMT",
+          "description": "皆さんは普段、ストレージを使っているでしょうか。AWS なら、サーバにディスクを付けるなら EBS、複数のサーバでファイルを共有するなら EFS、ファイルを置いておくなら S3。どれも作ればすぐ使えて、ディスクが壊れたときや容量が足りなくなったときのことを、ほとんど気にせずに済みます。 その裏では、データを複製したり、壊れたところから復旧したり、データの配置を決めたりする仕事が動いています。今回は"
+        },
         {
           "title": "人に見せるREADMEをもっとリッチにしよう",
           "link": "https://zenn.dev/9me/articles/a56f10b524878f",
@@ -150,28 +156,22 @@
           "description": "この記事は Unity Advent Calendar 2026 19日目の記事です。 Unity 6.7でNeural Texture Compression（NTC）が実験的な機能として導入されました。これをきっかけに、画像上の位置（UV）から色（RGB）を求めるニューラルネットワークをUnityで動かしてみました。 Pythonで画像を学習して結果をJSONに保存し、UnityのShader"
         },
         {
+          "title": "Nano Banana 3のレイヤーでLive2Dバ美肉",
+          "link": "https://zenn.dev/acntechjp/articles/zenn-nb3-live2d-babiniku",
+          "date": "Fri, 18 Dec 2026 16:02:33 GMT",
+          "description": "Nano Banana 3 の「レイヤー分解」で1枚の絵を後ろ髪・顔・前髪などに分けたら、前髪の下の額まで描き足された顔、つまりハゲた顔が返ってきた。これと表情の差分を Live2D Cubism で組んで、首を振ってまばたきして表情が変わるアバターにした Nano Banana 3 は45回呼んで約7.6ドル。Cubism での組み立てには、これとは別に約10時間かかった。出来上がりは PSD "
+        },
+        {
+          "title": "VPNをプロトコルレベルで理解する",
+          "link": "https://zenn.dev/gorugoo/articles/fe963211a08f90",
+          "date": "Fri, 18 Dec 2026 15:00:05 GMT",
+          "description": "この記事はC3 Advent Calendar 2026 の19日目の記事です。 みなさんこんにちは。GoRuGooです。 自分はちょっと前に自作VPNプロトコルプロジェクトというのを個人開発でやっていました。 最初はVPNは雰囲気ベースでしか知らなかった(~=ほぼわかっていない)のですが、内部構造を見ていくと面白い部分があったので今回の記事ではそれを共有したいと思います。 ではLet's go "
+        },
+        {
           "title": "Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる",
           "link": "https://zenn.dev/yasuakiomokawa/articles/d0054769f4f69d",
           "date": "Fri, 18 Dec 2026 11:38:19 GMT",
           "description": "自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました。この API を service binding だけで受ける形に変えて API キーを無くしたので、決めたことと、気をつける所"
-        },
-        {
-          "title": "Rustでホットリロードを実現する仕組みを追う",
-          "link": "https://zenn.dev/uniquevision/articles/e1509097c79e8d",
-          "date": "Fri, 18 Dec 2026 09:40:47 GMT",
-          "description": "Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします。 Rustでホットリロードを実現する、hot_lib_reloaderという開発用のツールが存在します。cargo"
-        },
-        {
-          "title": "エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？",
-          "link": "https://zenn.dev/karamage/books/bd6fad78f81c42",
-          "date": "Fri, 18 Dec 2026 08:40:17 GMT",
-          "description": "「Leanがすごいらしい」と聞いてLeanの公式サイトを開いたものの、数学記号や型理論の用語を見てあまりの敷居の高さにそっとタブを閉じた経験はないでしょうか。 本書は、TypeScriptやRust、Goなどで普段開発しているエンジニアのためのLean 4入門書です。純粋数学や圏論の知識は前提にしません。 Leanは、プログラミング言語であると同時に、書いた主張が正しいことを機械的に確かめる「定理"
-        },
-        {
-          "title": "気づいたら会社でも OSS でも落ち穂拾いをしていた",
-          "link": "https://zenn.dev/snaka/articles/5523c6e20c2714",
-          "date": "Fri, 18 Dec 2026 08:18:21 GMT",
-          "description": "この記事は CAMPFIRE Advent Calendar 2026 の 18 日目の記事です。 CAMPFIRE でエンジニアをしている @snaka です。 以前、上長との 1on1 で、「CAMPFIRE で何をやっているのかと聞かれたら、なんと答えますか？」という話になりました。少し考えて出てきた私の答えは、「ゴミ拾いをしています、ですかね？」という答えでした。 長く使ってきた開発環境や"
         }
       ]
     },

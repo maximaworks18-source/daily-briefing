@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T14:24:34.067Z",
+  "updated": "2026-12-20T19:15:53.422Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
   "items": [
@@ -9,9 +9,14 @@
       "date": "Sun, 20 Dec 2026 14:04:08 GMT"
     },
     {
-      "title": "日中韓環境相会合 協力強化で声明",
-      "link": "https://news.yahoo.co.jp/pickup/6606983?source=rss",
-      "date": "Sun, 20 Dec 2026 11:17:17 GMT"
+      "title": "消費税減税「評価せず」50% 読売",
+      "link": "https://news.yahoo.co.jp/pickup/6606995?source=rss",
+      "date": "Sun, 20 Dec 2026 14:07:51 GMT"
+    },
+    {
+      "title": "バンス氏にやじ 保守層支持揺らぎ",
+      "link": "https://news.yahoo.co.jp/pickup/6606992?source=rss",
+      "date": "Sun, 20 Dec 2026 13:21:08 GMT"
     },
     {
       "title": "死亡陸尉 主催OBに違約金支払う",
@@ -19,14 +24,9 @@
       "date": "Sun, 20 Dec 2026 12:53:58 GMT"
     },
     {
-      "title": "佐賀知事選 現職の山口氏4選確実",
-      "link": "https://news.yahoo.co.jp/pickup/6606994?source=rss",
-      "date": "Sun, 20 Dec 2026 13:38:11 GMT"
-    },
-    {
-      "title": "市営住宅火災で9人負傷か 大阪市",
-      "link": "https://news.yahoo.co.jp/pickup/6606999?source=rss",
-      "date": "Sun, 20 Dec 2026 14:08:10 GMT"
+      "title": "市営住宅火災で9人を搬送 大阪市",
+      "link": "https://news.yahoo.co.jp/pickup/6607005?source=rss",
+      "date": "Sun, 20 Dec 2026 15:24:52 GMT"
     },
     {
       "title": "キラキラネームで破局 当事者本音",
@@ -34,14 +34,14 @@
       "date": "Sun, 20 Dec 2026 11:39:49 GMT"
     },
     {
+      "title": "主要なお笑い賞レース 吉本が独占",
+      "link": "https://news.yahoo.co.jp/pickup/6607002?source=rss",
+      "date": "Sun, 20 Dec 2026 15:10:18 GMT"
+    },
+    {
       "title": "M-1優勝 豪快キャプテンとは",
       "link": "https://news.yahoo.co.jp/pickup/6606996?source=rss",
       "date": "Sun, 20 Dec 2026 13:42:44 GMT"
-    },
-    {
-      "title": "真空ジェシカ またもM-1優勝逃す",
-      "link": "https://news.yahoo.co.jp/pickup/6606997?source=rss",
-      "date": "Sun, 20 Dec 2026 13:48:10 GMT"
     }
   ],
   "sources": {
@@ -55,9 +55,14 @@
           "date": "Sun, 20 Dec 2026 14:04:08 GMT"
         },
         {
-          "title": "日中韓環境相会合 協力強化で声明",
-          "link": "https://news.yahoo.co.jp/pickup/6606983?source=rss",
-          "date": "Sun, 20 Dec 2026 11:17:17 GMT"
+          "title": "消費税減税「評価せず」50% 読売",
+          "link": "https://news.yahoo.co.jp/pickup/6606995?source=rss",
+          "date": "Sun, 20 Dec 2026 14:07:51 GMT"
+        },
+        {
+          "title": "バンス氏にやじ 保守層支持揺らぎ",
+          "link": "https://news.yahoo.co.jp/pickup/6606992?source=rss",
+          "date": "Sun, 20 Dec 2026 13:21:08 GMT"
         },
         {
           "title": "死亡陸尉 主催OBに違約金支払う",
@@ -65,14 +70,9 @@
           "date": "Sun, 20 Dec 2026 12:53:58 GMT"
         },
         {
-          "title": "佐賀知事選 現職の山口氏4選確実",
-          "link": "https://news.yahoo.co.jp/pickup/6606994?source=rss",
-          "date": "Sun, 20 Dec 2026 13:38:11 GMT"
-        },
-        {
-          "title": "市営住宅火災で9人負傷か 大阪市",
-          "link": "https://news.yahoo.co.jp/pickup/6606999?source=rss",
-          "date": "Sun, 20 Dec 2026 14:08:10 GMT"
+          "title": "市営住宅火災で9人を搬送 大阪市",
+          "link": "https://news.yahoo.co.jp/pickup/6607005?source=rss",
+          "date": "Sun, 20 Dec 2026 15:24:52 GMT"
         },
         {
           "title": "キラキラネームで破局 当事者本音",
@@ -80,14 +80,14 @@
           "date": "Sun, 20 Dec 2026 11:39:49 GMT"
         },
         {
+          "title": "主要なお笑い賞レース 吉本が独占",
+          "link": "https://news.yahoo.co.jp/pickup/6607002?source=rss",
+          "date": "Sun, 20 Dec 2026 15:10:18 GMT"
+        },
+        {
           "title": "M-1優勝 豪快キャプテンとは",
           "link": "https://news.yahoo.co.jp/pickup/6606996?source=rss",
           "date": "Sun, 20 Dec 2026 13:42:44 GMT"
-        },
-        {
-          "title": "真空ジェシカ またもM-1優勝逃す",
-          "link": "https://news.yahoo.co.jp/pickup/6606997?source=rss",
-          "date": "Sun, 20 Dec 2026 13:48:10 GMT"
         }
       ]
     },
@@ -96,28 +96,16 @@
       "sourceLink": "https://b.hatena.ne.jp/hotentry.rss",
       "items": [
         {
-          "title": "最近の円安見てて思うんやが、ワイ、アメリカ人なんやけど、日本って国として結構終わってへんか？",
-          "link": "https://anond.hatelabo.jp/20261218153904",
-          "date": "",
-          "description": "外から見てるとこんな感じやで。 ・実質的な購買力が落ち続けてるのに、根本的な改革はひたすら先送り ・生産性の低い産業を温存して、円刷って時間稼ぎ ・少子高齢化が進んでるのに、移民政策も労働市場改革も中途半端 ・円安で生活費が上がっても「輸出企業が儲かるからセーフ！」で終了 ほんで、街の光景もヤバい ・..."
-        },
-        {
-          "title": "チームみらい、なんかちげぇんだよね。「賢い」人たちの限界っつーか。博士課程の人ならわかると思う - 曇りなき眼で見定めブログ",
-          "link": "https://cut-elimination.hatenablog.com/entry/2026/12/19/172800",
-          "date": "",
-          "description": "法律をLeanで検証するという動きがあり、チームみらいの人たちがそれに乗っかってなんかやっていた。 アメリカの法令をLeanで形式化し検証する実験を見たので手元で日本の法令でもとりあえずやってみた。 まだ精査前ですが、いくつか参照関係においてのバグは今の法令にもありそうでした https://t.co/6t5rMndaOv pic.tw..."
-        },
-        {
           "title": "豪快キャプテン「M-1グランプリ2026」優勝 - お笑いナタリー",
           "link": "https://natalie.mu/owarai/news/703900",
           "date": "",
           "description": "本日12月20日にABCテレビ・テレビ朝日系で生放送されている「M-1グランプリ2026」（ABCテレビ・テレビ朝日系）で、豪快キャプテンが優勝。第22代王者の称号と賞金1000万円を手にした。 今大会には過去最多となる1万2663組がエントリー。決勝には、真空ジェシカ、ヤーレンズ、豪快キャプテン、しんみ、ダンビラムーチョ、..."
         },
         {
-          "title": "石破茂前首相「自衛隊には最高の規律と最高の栄誉がなければいけない」 | 文化放送",
-          "link": "https://www.joqr.co.jp/news/article/187808/",
+          "title": "最近の円安見てて思うんやが、ワイ、アメリカ人なんやけど、日本って国として結構終わってへんか？",
+          "link": "https://anond.hatelabo.jp/20261218153904",
           "date": "",
-          "description": "大竹まことがパーソナリティを務める「大竹まことゴールデンラジオ」（文化放送・月曜日～金曜日11時30分～15時）、12月17日の放送に石破茂前首相が出演した。陸上自衛隊の「私的訓練」をめぐる問題について、防衛大臣を務めた経験も踏まえて語った。 青木理「きょう大きなニュースが入ってきました。松本（長野県松本市..."
+          "description": "外から見てるとこんな感じやで。 ・実質的な購買力が落ち続けてるのに、根本的な改革はひたすら先送り ・生産性の低い産業を温存して、円刷って時間稼ぎ ・少子高齢化が進んでるのに、移民政策も労働市場改革も中途半端 ・円安で生活費が上がっても「輸出企業が儲かるからセーフ！」で終了 ほんで、街の光景もヤバい ・..."
         },
         {
           "title": "Authorization: Bearer を書くのをやめて、DPoPを使おう",
@@ -126,9 +114,21 @@
           "description": "※この記事は KDIX Advent Calendar 2026 20日の記事です。 こんにちは！ みなさん、ブラウザやモバイルアプリなどのパブリッククライアントでAPIを叩くときに思考停止でこう書いていませんか？ DPoPを使いましょう。 Bearerトークンはチュートリアルやドキュメント、技術記事でもよく見ますよね。ですが、Bearerトークン..."
         },
         {
+          "title": "石破茂前首相「自衛隊には最高の規律と最高の栄誉がなければいけない」 | 文化放送",
+          "link": "https://www.joqr.co.jp/news/article/187808/",
+          "date": "",
+          "description": "大竹まことがパーソナリティを務める「大竹まことゴールデンラジオ」（文化放送・月曜日～金曜日11時30分～15時）、12月17日の放送に石破茂前首相が出演した。陸上自衛隊の「私的訓練」をめぐる問題について、防衛大臣を務めた経験も踏まえて語った。 青木理「きょう大きなニュースが入ってきました。松本（長野県松本市..."
+        },
+        {
           "title": "死亡の陸尉、違約金100万円超支払う　「私的訓練」主催OBに | 毎日新聞",
           "link": "https://mainichi.jp/articles/20261220/kyd/00m/040/005000c",
           "date": ""
+        },
+        {
+          "title": "2026 年に読んでよかった本",
+          "link": "https://azukiazusa.dev/blog/books-i-liked-in-2026",
+          "date": "",
+          "description": "2026 年に読んで特に印象に残った本を 22 冊紹介します。AI 時代におけるソフトウェアエンジニアリングや設計、人間論を見直す書籍から、庭園・菌類・環世界・宇宙論・哲学、さらに小説や漫画まで、普段の視点の外側へ視野を広げてくれた本を振り返ります。 2026 年は AI エージェントがソフトウェア開発の日常に深く入..."
         }
       ]
     },
@@ -141,6 +141,12 @@
           "link": "https://zenn.dev/indigo_san/articles/dpop-instead-of-bearer",
           "date": "Sat, 19 Dec 2026 22:00:07 GMT",
           "description": "※この記事は KDIX Advent Calendar 2026 20日の記事です。 こんにちは！ みなさん、ブラウザやモバイルアプリなどのパブリッククライアントでAPIを叩くときに思考停止でこう書いていませんか？ 脆弱だな〜！ って思いません？思いますよね！！思ってください！！！ いいですか？令和最新版の認可はこれです！ DPoPを使いましょう。 Bearerトークンはチュートリアルやドキュメン"
+        },
+        {
+          "title": "Anthropic が発表した新言語 Rattle が気になったので覗いてみた",
+          "link": "https://zenn.dev/suzuki_hoge/articles/2026-12-rattle-789368b8d8c061",
+          "date": "Sat, 19 Dec 2026 14:50:47 GMT",
+          "description": "ミライトデザイン Advent Calendar です。 投稿日になってやっと「なに書こうかなぁ」なんて考えながらパソコン点けたら、Anthropic が新しい言語を作ったというポストがありました。 なんだかしらんがおもしろそう。 X 眺めてみたら大体こんな感じ。 Rust は死んだ！ ビルドが超速いのを目指しているらしい！ 数学的にバグがないことを AnTT で証明するらしい！ なるほど。なにも"
         },
         {
           "title": "RTX 3060 12GB で Sync-Strata を実測：Qwen4 が4倍速の約100トークン/秒, 125B も約40",
@@ -165,12 +171,6 @@
           "link": "https://zenn.dev/exwzd/articles/20261219_claude_code_ur5e_connector_part1",
           "date": "Sat, 19 Dec 2026 08:19:55 GMT",
           "description": "本記事はエクサウィザーズ Advent Calendar 2026 19日目の記事です。 こんにちは、技術統括部CTO室の福成です！ この記事は、ロボット未経験の私がClaude Codeと協力し、ロボットに車載用コネクタを差し込ませるまでの手法の紹介と実機を触りながら試行錯誤した3日間の体験記です。前編と後編の2回に分けてお送りします。 前編: 今回のタスクの概要・先行事例・選択した手法 後編:"
-        },
-        {
-          "title": "M5Stack との蜜月を目指して",
-          "link": "https://zenn.dev/micchiebear/articles/58f75b779194bb",
-          "date": "Sat, 19 Dec 2026 07:46:48 GMT",
-          "description": "この記事は TinyGo Advent Calendar 2026 の 19 日目の記事です。 今年、M5Stack CoreS3-Lite を買いました。画面に Codex Dots で作ったパートナーを出力して、話しかけると返答をしてくれるようにしました。癒し目的です。中身は TinyGo で書いていて、コードは mi-bear/m5stack-monchi にあります。 AI のパートナーチ"
         }
       ]
     },

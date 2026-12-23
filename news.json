@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:43:21.630Z",
+  "updated": "2026-12-23T21:15:49.492Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
   "items": [
@@ -24,11 +24,6 @@
       "date": "Wed, 23 Dec 2026 08:22:52 GMT"
     },
     {
-      "title": "福島廃炉 カギはAIロボットの開発",
-      "link": "https://news.yahoo.co.jp/pickup/6607353?source=rss",
-      "date": "Wed, 23 Dec 2026 13:09:21 GMT"
-    },
-    {
       "title": "Apple天気予報は無許可か 気象庁",
       "link": "https://news.yahoo.co.jp/pickup/6607379?source=rss",
       "date": "Wed, 23 Dec 2026 14:17:38 GMT"
@@ -37,6 +32,11 @@
       "title": "KFC 最大1745万人分の情報流出か",
       "link": "https://news.yahoo.co.jp/pickup/6607376?source=rss",
       "date": "Wed, 23 Dec 2026 14:00:13 GMT"
+    },
+    {
+      "title": "G阿部前監督 編成部門で復帰へ",
+      "link": "https://news.yahoo.co.jp/pickup/6607382?source=rss",
+      "date": "Wed, 23 Dec 2026 21:10:40 GMT"
     },
     {
       "title": "フィギュア・ザギトワが競技引退",
@@ -70,11 +70,6 @@
           "date": "Wed, 23 Dec 2026 08:22:52 GMT"
         },
         {
-          "title": "福島廃炉 カギはAIロボットの開発",
-          "link": "https://news.yahoo.co.jp/pickup/6607353?source=rss",
-          "date": "Wed, 23 Dec 2026 13:09:21 GMT"
-        },
-        {
           "title": "Apple天気予報は無許可か 気象庁",
           "link": "https://news.yahoo.co.jp/pickup/6607379?source=rss",
           "date": "Wed, 23 Dec 2026 14:17:38 GMT"
@@ -83,6 +78,11 @@
           "title": "KFC 最大1745万人分の情報流出か",
           "link": "https://news.yahoo.co.jp/pickup/6607376?source=rss",
           "date": "Wed, 23 Dec 2026 14:00:13 GMT"
+        },
+        {
+          "title": "G阿部前監督 編成部門で復帰へ",
+          "link": "https://news.yahoo.co.jp/pickup/6607382?source=rss",
+          "date": "Wed, 23 Dec 2026 21:10:40 GMT"
         },
         {
           "title": "フィギュア・ザギトワが競技引退",
@@ -96,10 +96,10 @@
       "sourceLink": "https://b.hatena.ne.jp/hotentry.rss",
       "items": [
         {
-          "title": "個展を開いたら絵が天野喜孝氏に似ていると言われて「嫌」だった→素人がその道で有名すぎる人の名前を出した時に、言われた側がどんな気持ちになるかが全然分かっていない",
-          "link": "https://togetter.com/li/2788213",
+          "title": "GMO「お名前.com」、全サーバー再開の翌日にまた不正アクセス。パスワード流出のおそれ - すまほん!!",
+          "link": "https://smhn.info/202612-onamae-sd-plan-unauthorized-access-password-reset",
           "date": "",
-          "description": "rino @riwodatio 私は私の絵が天野喜孝と言われるようになるまで天野喜孝を知らなかったのだが、あまりにも言われるので嫌になって個展の絵柄を変えようとしてた。結局いい作品ができなかったのでいつもの絵で初個展を開いたら、案の定来場者に天野喜孝と言われた。それを言う人に悪意はないと確信しました。でも嫌です ..."
+          "description": "GMOインターネットが12月21日、「お名前.com」の「共用サーバーSDプラン」で第三者による不正アクセスを確認しました。該当するWebサーバーを停止し、利用者へメールで通知。その文面を、複数のXユーザーが公開しています。 同社は12月12日に検知した不正アクセスで、お名前.comのベーシック・RSプランやConoHa WINGが全..."
         },
         {
           "title": "衆院定数削減法 参院本会議で成立 自民・維新・国民など賛成 | NHKニュース",
@@ -108,16 +108,16 @@
           "description": "衆議院議員の定数削減法は国会の会期末の23日、参議院本会議で採決が行われ、自民党、日本維新の会、国民民主党などの賛成多数で可決・成立しました。これにより衆議院の比例代表の定数は31議席削減され、削減幅…"
         },
         {
-          "title": "AI毛澤東大跳〈INMU KING〉 遭中國全面封殺 - 國際 - 自由時報電子報",
-          "link": "https://news.ltn.com.tw/news/world/breakingnews/5680503",
+          "title": "やめろ好きになってしまう第78話 海神作戦｜ヤンジャン＋集英社公式・ジャンプ系青年マンガ誌アプリ",
+          "link": "https://ynjn.jp/viewer/21346/333121",
           "date": "",
-          "description": "中國政府打著中國版「創作自由」、「言論自由」等口號，積極進軍人工智慧（AI）產業，除生成大量讚頌中共、戰狼意識形態等大外宣影音，還將其視為抹黑造謠特定國家、政治人物的認知作戰武器。不過近期日本網友生成的一部AI毛澤東熱舞影片，讓自詡保障言論與創作自由的中國政府大翻車！ 暱稱「イキスギ日中友好」的日本網..."
+          "description": "故意か無邪気か!? 脳内騒然ラブコメディ!! 上っ面を取り繕い生きてきた冷静な男子高校生・松浦吾妻。他人の本性を容易に見透かす彼だが、ある日突然陽キャのツインテ美少女・厳木紗代（きゅうらぎさよ）にアプローチされて―!? 故意か無邪気か、あざとい彼女の一挙手一投足に松浦は…― 「やめろ！ 好きになってしまう!..."
         },
         {
-          "title": "GMO「お名前.com」、全サーバー再開の翌日にまた不正アクセス。パスワード流出のおそれ - すまほん!!",
-          "link": "https://smhn.info/202612-onamae-sd-plan-unauthorized-access-password-reset",
+          "title": "個展を開いたら絵が天野喜孝氏に似ていると言われて「嫌」だった→素人がその道で有名すぎる人の名前を出した時に、言われた側がどんな気持ちになるかが全然分かっていない",
+          "link": "https://togetter.com/li/2788213",
           "date": "",
-          "description": "GMOインターネットが12月21日、「お名前.com」の「共用サーバーSDプラン」で第三者による不正アクセスを確認しました。該当するWebサーバーを停止し、利用者へメールで通知。その文面を、複数のXユーザーが公開しています。 同社は12月12日に検知した不正アクセスで、お名前.comのベーシック・RSプランやConoHa WINGが全..."
+          "description": "rino @riwodatio 私は私の絵が天野喜孝と言われるようになるまで天野喜孝を知らなかったのだが、あまりにも言われるので嫌になって個展の絵柄を変えようとしてた。結局いい作品ができなかったのでいつもの絵で初個展を開いたら、案の定来場者に天野喜孝と言われた。それを言う人に悪意はないと確信しました。でも嫌です ..."
         },
         {
           "title": "「同志社の教育」とは｜辺野古ボート転覆事故遺族メモ",
@@ -126,10 +126,10 @@
           "description": "12月22日、産経新聞朝刊で、学校法人同志社と同志社国際高校がまとめながら、文部科学省への提出をとりやめ、現在まで未公表としている報告書案についての記事があった。 また同日、参議院文教科学委員会において、伊藤孝恵議員がその記事と未提出の報告書案をもとに質問を行った。 https://youtu.be/IMjxPZ78BKY?t=180 ..."
         },
         {
-          "title": "さてエンジニアというものが吹っ飛んだわけだが｜だいち | GENSHI AI",
-          "link": "https://note.com/ikora/n/n690011fc49a1",
+          "title": "AI毛澤東大跳〈INMU KING〉 遭中國全面封殺 - 國際 - 自由時報電子報",
+          "link": "https://news.ltn.com.tw/news/world/breakingnews/5680503",
           "date": "",
-          "description": "エンジニアリングそのものが死んだわけではありません。自然言語によるプログラミングは、かつてないほど活発です。 しかし、その一方で、エンジニアという職業を成立させていた様々な前提が、凄まじい勢いで崩壊し始めています。 1. 採用現場の地獄：ハーバードとインド工科大からの「AI Slop」これは何も空想で語って..."
+          "description": "中國政府打著中國版「創作自由」、「言論自由」等口號，積極進軍人工智慧（AI）產業，除生成大量讚頌中共、戰狼意識形態等大外宣影音，還將其視為抹黑造謠特定國家、政治人物的認知作戰武器。不過近期日本網友生成的一部AI毛澤東熱舞影片，讓自詡保障言論與創作自由的中國政府大翻車！ 暱稱「イキスギ日中友好」的日本網..."
         }
       ]
     },
@@ -137,6 +137,18 @@
       "source": "Zenn",
       "sourceLink": "https://zenn.dev/feed",
       "items": [
+        {
+          "title": "PNG デコーダーを作って画像について考える",
+          "link": "https://zenn.dev/neet/articles/dcb479c6d0fd40",
+          "date": "Wed, 23 Dec 2026 15:00:49 GMT",
+          "description": "これは ウェブサステナビリティ Advent Calendar 2026 の23日目の記事です。 この度、個人開発で PNG デコーダーを自作しました。 Rust を使って実装されており、 WebAssembly を使って JavaScript から呼び出すこともできます。 PNG デコーダーを実装するにあたり初めて PNG の仕様書を読みました。普段から使っている画像フォーマットでも、改めて読ん"
+        },
+        {
+          "title": "将棋で「双方負け」になる局面があることをLean 4で証明する",
+          "link": "https://zenn.dev/ymg_aq/articles/dd26b9afa43de4",
+          "date": "Wed, 23 Dec 2026 09:00:07 GMT",
+          "description": "将棋は、情報科学において二人零和有限確定完全情報ゲームに分類されます。2人の対局者が偶然や隠し情報のない状態で交互に手を指し、有限の手数で決着がつき、双方の得点の和は常に0になる（零和）ゲームです。 しかし、実際の将棋のルールを厳密に見ていくと、この前提が成り立たず勝敗が一意に決まらない局面、さらには「双方負け」になる局面が存在することをご存知でしょうか？ 将棋では一般に日本将棋連盟の対局規則が公"
+        },
         {
           "title": "メタフレームワークと Hono",
           "link": "https://zenn.dev/morinokami/articles/hono-as-a-building-block-for-metaframeworks",
@@ -156,22 +168,10 @@
           "description": "この記事は Google Cloud Japan Advent Calendar 2026 の 23 日目の記事です。 Google Cloud Japan で Forward Deployed Engineer（FDE）として働いている中村一成です。 Google Cloud で FDE 組織が立ち上がってから、およそ半年が経ちました。Google Cloud Japan の FDE 組織でやっ"
         },
         {
-          "title": "Embedding の日次安定化で Reranking の性能を改善する",
-          "link": "https://zenn.dev/dmmdata/articles/embedding-daily-stabilization",
-          "date": "Wed, 23 Dec 2026 00:21:34 GMT",
-          "description": "この記事は DMM Data Blog Advent Calendar 2026 の23日目の記事です。 DMM.com のデータサイエンス&AIグループで、レコメンドシステムの開発を担当している寺井です。 RecSys'25 で Netflix が提案していた手法を参考に、日次再学習でずれた Embedding の座標系を揃えると、Reranking モデルの精度がどう変わるのかを検証しました。"
-        },
-        {
-          "title": "普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす",
-          "link": "https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user",
-          "date": "Tue, 22 Dec 2026 22:53:52 GMT",
-          "description": "GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか。 普段使っている Mac で GitHub Actions の self-hosted runner を動かします。ただし、普段の開発で使う認証情報や作業ファイルを CI から分ける"
-        },
-        {
-          "title": "データアナリストがAIを使って分析している所感（2026年12月バージョン）",
-          "link": "https://zenn.dev/dmmdata/articles/6d5f2751d78780",
-          "date": "Tue, 22 Dec 2026 10:02:54 GMT",
-          "description": "この記事はDMM Data Blog Advent Calendar 2026の22日目の記事です。 データアナリストとして仕事を始めて5年が経ちました。 入社当初はSQLの書き方を覚え、pandasを使ったデータ加工の方法を覚え、少しでもグラフの見栄えを良くしようとmatplotlibの使い方をひたすらググっていました。 ちょうど1年目の研修が終わる頃に、GitHub Copilotが出てきて、"
+          "title": "git worktree friendly なローカル開発環境を構築した話",
+          "link": "https://zenn.dev/knowledgework/articles/0cca970794f91c",
+          "date": "Wed, 23 Dec 2026 04:00:18 GMT",
+          "description": "この記事は KNOWLEDGE WORK Advent Calendar 2026の17日目の記事です。 ナレッジワークでは、複数のプロダクトを 1 つのモノレポで開発しています。プロダクトは多数のマイクロサービスで構成されていて、1 つの機能を確かめるにも複数のサービスを起動する必要があります。これまではローカルだけで開発を完結させにくく、動作確認の多くを、クラウド上にある共有の開発環境で行って"
         }
       ]
     },
@@ -186,22 +186,16 @@
           "description": "この記事は 人が書きましたカレンダー Advent Calendar 2026 の記事です。 はじめに AIが隆盛している昨今、すっかり自分で調べることも少なくなり、最近はちょっとしたことならAIに聞いてハイ終わり、という人が世間では増えてきていると聞きます。 実際、こち..."
         },
         {
-          "title": "誰も教えてくれない論文執筆・学会発表の「暗黙知」リスト",
-          "link": "https://qiita.com/lychee1223_Lab/items/1943231ecbc4fce68268?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
-          "date": "2026-12-23T00:33:54+09:00",
-          "description": "本記事は 法政大学理工学部 Advent Calendar 2026 12 日目の記事です. はじめに こんにちは！法政大学大学院 彌冨研究室 M2 の川田拓朗 (@lychee1223_Lab) です. 先日, 学会の歩き方 という記事を書きました. 今回はもう..."
-        },
-        {
           "title": "技術者倫理のないバイブコーダー増えすぎじゃないですか？？",
           "link": "https://qiita.com/Michinosuke/items/beec25c79b2183e32cb9?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
           "date": "2026-12-23T11:22:56+09:00",
           "description": "最近、X には「AI で作ってみた系」が毎日流れてきて、楽しい時代が来たな〜と思います。 一方で、倫理的にどうなんだろうという個人開発プロダクトも頻繁に目にするようになってきました。 「これからはこういう時代なのかな....」と諦念を抱きつつ、みんなはどう思ってるんだろうと..."
         },
         {
-          "title": "AIが書く時代、エンジニアの仕事は「読んで責任を持つこと」になった",
-          "link": "https://qiita.com/iwata_at/items/1942de7dd1d55529b29c?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
-          "date": "2026-12-21T07:12:04+09:00",
-          "description": "エンジニアを30年近くやっています。この1〜2年、仕事の進め方が以前とまったく別物になりました。この記事では、AIの使い方ではなく、使ってみて見えてきた課題と、その向き合い方について書きます。 使い始めは「検索の置き換え」だった 私のプロジェクトでの役割上、AIでコードを..."
+          "title": "誰も教えてくれない論文執筆・学会発表の「暗黙知」リスト",
+          "link": "https://qiita.com/lychee1223_Lab/items/1943231ecbc4fce68268?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-23T00:33:54+09:00",
+          "description": "本記事は 法政大学理工学部 Advent Calendar 2026 12 日目の記事です. はじめに こんにちは！法政大学大学院 彌冨研究室 M2 の川田拓朗 (@lychee1223_Lab) です. 先日, 学会の歩き方 という記事を書きました. 今回はもう..."
         },
         {
           "title": "AI年表2026",
@@ -210,10 +204,16 @@
           "description": "寒い！ とにかく寒い！！！ 🥶🥶 こたつから出られない季節がついにやってきました ⛄ 今年の振り返りしようと思っていたのに、気づけばNetflixのマイリストを消化しているだけで一日が終わっていた…なんて方、きっと私だけではないはず。。 🫣 そんな方（同志）へ、今年のAIニ..."
         },
         {
-          "title": "GitHub Copilotのエージェント・スキルを作って分かった、大切なこと",
-          "link": "https://qiita.com/Ai-Fukiharu/items/cde254b9f120199788ba?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
-          "date": "2026-12-22T07:07:27+09:00",
-          "description": "GitHub Copilotのエージェント・スキルを作って分かった、大切な5つのこと 自己紹介 SES5年目のJavaエンジニアです。 はじめに VSCodeでJava開発をしている中で、GitHub Copilotに作業を依頼するための 「エージェント」と「スキル」..."
+          "title": "AIが書く時代、エンジニアの仕事は「読んで責任を持つこと」になった",
+          "link": "https://qiita.com/iwata_at/items/1942de7dd1d55529b29c?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-21T07:12:04+09:00",
+          "description": "エンジニアを30年近くやっています。この1〜2年、仕事の進め方が以前とまったく別物になりました。この記事では、AIの使い方ではなく、使ってみて見えてきた課題と、その向き合い方について書きます。 使い始めは「検索の置き換え」だった 私のプロジェクトでの役割上、AIでコードを..."
+        },
+        {
+          "title": "社会人になっても勉強のやり方を教わっている話",
+          "link": "https://qiita.com/n0gu/items/be15bf4761d4e8e35556?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "date": "2026-12-22T21:49:40+09:00",
+          "description": "今年4月に就職し学生から社会人となったわけですが、まだまだ「自立した社会人」と胸を張って言えないなぁと思います。 特に、自分の良くないクセに自分で気が付くのは難しいと思います。 私の現在の業務はこんな感じです。 銀行システムの運用保守 開発環境本番環境それぞれを動かして..."
         }
       ]
     }

@@ -1,47 +1,48 @@
 {
-  "updated": "2026-12-31T10:37:47.893Z",
+  "updated": "2026-12-31T18:37:59.673Z",
   "source": "Yahoo!ニュース",
   "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
   "items": [
     {
-      "title": "元日は全国的に大荒れ 移動時注意",
-      "link": "https://news.yahoo.co.jp/pickup/6608318?source=rss",
-      "date": "Thu, 31 Dec 2026 08:33:35 GMT"
+      "title": "首相が年頭所感 不安を希望に変え",
+      "link": "https://news.yahoo.co.jp/pickup/6608389?source=rss",
+      "date": "Thu, 31 Dec 2026 15:27:35 GMT"
     },
     {
-      "title": "JR西 1日と2日で一部運休可能性",
-      "link": "https://news.yahoo.co.jp/pickup/6608340?source=rss",
-      "date": "Thu, 31 Dec 2026 10:12:40 GMT"
+      "title": "総裁選 対立候補現れるかが焦点",
+      "link": "https://news.yahoo.co.jp/pickup/6608382?source=rss",
+      "date": "Thu, 31 Dec 2026 14:54:54 GMT"
     },
     {
-      "title": "もし雪道で立ち往生したら 注意点",
-      "link": "https://news.yahoo.co.jp/pickup/6608329?source=rss",
-      "date": "Thu, 31 Dec 2026 09:31:39 GMT"
+      "title": "元日大雪予報 鉄道フライト情報",
+      "link": "https://news.yahoo.co.jp/pickup/6608376?source=rss",
+      "date": "Thu, 31 Dec 2026 14:16:45 GMT",
+      "description": "最新の鉄道運行情報、フライト情報。災害による交通機関への影響を確認。"
     },
     {
-      "title": "2歳の娘を殺害疑い 42歳の女逮捕",
-      "link": "https://news.yahoo.co.jp/pickup/6608322?source=rss",
-      "date": "Thu, 31 Dec 2026 08:50:40 GMT"
+      "title": "キューバ攻撃の根拠 証拠は乏しく",
+      "link": "https://news.yahoo.co.jp/pickup/6608377?source=rss",
+      "date": "Thu, 31 Dec 2026 14:07:03 GMT"
     },
     {
-      "title": "年末宝くじ抽せん ハプニング連発",
-      "link": "https://news.yahoo.co.jp/pickup/6608324?source=rss",
-      "date": "Thu, 31 Dec 2026 08:47:26 GMT"
+      "title": "病院内ユニクロ 想定外のニーズも",
+      "link": "https://news.yahoo.co.jp/pickup/6608372?source=rss",
+      "date": "Thu, 31 Dec 2026 13:30:56 GMT"
     },
     {
-      "title": "お年玉もらわぬ小学生増加か 背景",
-      "link": "https://news.yahoo.co.jp/pickup/6608338?source=rss",
-      "date": "Thu, 31 Dec 2026 10:10:20 GMT"
+      "title": "井岡が引退表明 これ以上できない",
+      "link": "https://news.yahoo.co.jp/pickup/6608386?source=rss",
+      "date": "Thu, 31 Dec 2026 14:45:45 GMT"
     },
     {
-      "title": "OKAMOTO’Sオカモトショウ離婚",
-      "link": "https://news.yahoo.co.jp/pickup/6608334?source=rss",
-      "date": "Thu, 31 Dec 2026 09:45:21 GMT"
+      "title": "紅白歌合戦 心に残ったステージは",
+      "link": "https://news.yahoo.co.jp/pickup/6608387?source=rss",
+      "date": "Thu, 31 Dec 2026 15:00:22 GMT"
     },
     {
-      "title": "NHK紅白歌合戦 曲順や歌手の一覧",
-      "link": "https://news.yahoo.co.jp/pickup/6608319?source=rss",
-      "date": "Thu, 31 Dec 2026 08:57:35 GMT"
+      "title": "KingGnu 演奏途中で中継打ち切り",
+      "link": "https://news.yahoo.co.jp/pickup/6608383?source=rss",
+      "date": "Thu, 31 Dec 2026 14:59:17 GMT"
     }
   ],
   "sources": {
@@ -50,44 +51,45 @@
       "sourceLink": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
       "items": [
         {
-          "title": "元日は全国的に大荒れ 移動時注意",
-          "link": "https://news.yahoo.co.jp/pickup/6608318?source=rss",
-          "date": "Thu, 31 Dec 2026 08:33:35 GMT"
+          "title": "首相が年頭所感 不安を希望に変え",
+          "link": "https://news.yahoo.co.jp/pickup/6608389?source=rss",
+          "date": "Thu, 31 Dec 2026 15:27:35 GMT"
         },
         {
-          "title": "JR西 1日と2日で一部運休可能性",
-          "link": "https://news.yahoo.co.jp/pickup/6608340?source=rss",
-          "date": "Thu, 31 Dec 2026 10:12:40 GMT"
+          "title": "総裁選 対立候補現れるかが焦点",
+          "link": "https://news.yahoo.co.jp/pickup/6608382?source=rss",
+          "date": "Thu, 31 Dec 2026 14:54:54 GMT"
         },
         {
-          "title": "もし雪道で立ち往生したら 注意点",
-          "link": "https://news.yahoo.co.jp/pickup/6608329?source=rss",
-          "date": "Thu, 31 Dec 2026 09:31:39 GMT"
+          "title": "元日大雪予報 鉄道フライト情報",
+          "link": "https://news.yahoo.co.jp/pickup/6608376?source=rss",
+          "date": "Thu, 31 Dec 2026 14:16:45 GMT",
+          "description": "最新の鉄道運行情報、フライト情報。災害による交通機関への影響を確認。"
         },
         {
-          "title": "2歳の娘を殺害疑い 42歳の女逮捕",
-          "link": "https://news.yahoo.co.jp/pickup/6608322?source=rss",
-          "date": "Thu, 31 Dec 2026 08:50:40 GMT"
+          "title": "キューバ攻撃の根拠 証拠は乏しく",
+          "link": "https://news.yahoo.co.jp/pickup/6608377?source=rss",
+          "date": "Thu, 31 Dec 2026 14:07:03 GMT"
         },
         {
-          "title": "年末宝くじ抽せん ハプニング連発",
-          "link": "https://news.yahoo.co.jp/pickup/6608324?source=rss",
-          "date": "Thu, 31 Dec 2026 08:47:26 GMT"
+          "title": "病院内ユニクロ 想定外のニーズも",
+          "link": "https://news.yahoo.co.jp/pickup/6608372?source=rss",
+          "date": "Thu, 31 Dec 2026 13:30:56 GMT"
         },
         {
-          "title": "お年玉もらわぬ小学生増加か 背景",
-          "link": "https://news.yahoo.co.jp/pickup/6608338?source=rss",
-          "date": "Thu, 31 Dec 2026 10:10:20 GMT"
+          "title": "井岡が引退表明 これ以上できない",
+          "link": "https://news.yahoo.co.jp/pickup/6608386?source=rss",
+          "date": "Thu, 31 Dec 2026 14:45:45 GMT"
         },
         {
-          "title": "OKAMOTO’Sオカモトショウ離婚",
-          "link": "https://news.yahoo.co.jp/pickup/6608334?source=rss",
-          "date": "Thu, 31 Dec 2026 09:45:21 GMT"
+          "title": "紅白歌合戦 心に残ったステージは",
+          "link": "https://news.yahoo.co.jp/pickup/6608387?source=rss",
+          "date": "Thu, 31 Dec 2026 15:00:22 GMT"
         },
         {
-          "title": "NHK紅白歌合戦 曲順や歌手の一覧",
-          "link": "https://news.yahoo.co.jp/pickup/6608319?source=rss",
-          "date": "Thu, 31 Dec 2026 08:57:35 GMT"
+          "title": "KingGnu 演奏途中で中継打ち切り",
+          "link": "https://news.yahoo.co.jp/pickup/6608383?source=rss",
+          "date": "Thu, 31 Dec 2026 14:59:17 GMT"
         }
       ]
     },
@@ -96,10 +98,28 @@
       "sourceLink": "https://b.hatena.ne.jp/hotentry.rss",
       "items": [
         {
+          "title": "ロジカルシンキングを本気で鍛えるための読書マップ｜基礎から戦略・価値創造まで39冊｜Counsulbooks",
+          "link": "https://note.com/humble_gecko6246/n/n27da37f4f87f",
+          "date": "",
+          "description": "ロジカルシンキングの本を何冊か読むと、MECEやロジックツリー、ピラミッドストラクチャーといった考え方は身につく。 一方で、実際の仕事において、論理的に考えられることと、難しい問題を解決できることは同義ではない。 いくら論理が通っていても、解くべき問いが間違っていれば成果は出ない。問いが正しくても、構..."
+        },
+        {
+          "title": "紅白歌合戦のレベルが下がった？",
+          "link": "https://simonecosac.com/",
+          "date": "",
+          "description": "PR 大晦日、台所で洗い物をしていて、懐かしいイントロが聞こえてくる。急いで手を拭いてテレビの前に戻ると、もう次の曲が始まっている。 「昔の紅白はもっとよかったなあ」と言いたくなるのは、案外、こんな瞬間かもしれません。 紅白歌合戦のレベルが下がった。そう感じたとき、いったい何が物足りなかったのか。歌を..."
+        },
+        {
           "title": "大晦日だから本音書いていい？",
           "link": "https://anond.hatelabo.jp/20261231104514",
           "date": "",
           "description": "高校卒業からずっとニートだった人間が30代半ばで障害者雇用で働き出して5年経つんだけど。 誰にも本音言えんからここに書くわ。 生きるのってすっっっごく簡単だな。 中学高校で家庭の問題や人間関係に躓いて世の中から目を背けて生きてるうちにおっさんになったけどさ。 こんなに「自分が生きること」に集中していいん..."
+        },
+        {
+          "title": "はてなスターランキング2026 - ゆとりずむ",
+          "link": "https://www.yutorism.jp/entry/HatenaStarRanking2026",
+          "date": "",
+          "description": "こんにちは、らくからちゃです。 ご無沙汰しております。はてなブログには、ここ数年ほぼこのシリーズを書く時しかログインしておりませんが、なんとか元気にやっております。今年もまた怒涛の一年でしたが、個人的なビッグニュースとしては、日商簿記1級に合格いたしました！！ あ、なんか簿記１級受かってた（すげえ補..."
         },
         {
           "title": "富裕客は「正気と思えない」　グッチ親会社トップの侮辱発言が波紋：時事ドットコム",
@@ -108,28 +128,10 @@
           "description": "富裕客は「正気と思えない」 グッチ親会社トップの侮辱発言が波紋 時事通信 国際報道部2026年12月31日05時17分配信 イタリア高級ブランド、グッチの親会社、仏ケリングのデメオ最高経営責任者（ＣＥＯ）＝５月、仏南部カンヌ（ＡＦＰ時事） 【ロンドン時事】イタリア高級ブランド、グッチの親会社トップによる上得意客..."
         },
         {
-          "title": "元旦那に執着して離婚した話(そこから得れたもの)｜いぬまんま",
-          "link": "https://note.com/inu_manma/n/nbd742720900c",
+          "title": "GPT-6.3 Astraが賢すぎて将棋AI界が壊れそう | やねうら王 公式サイトやねうら王 公式サイト",
+          "link": "https://yaneuraou.yaneu.com/2026/12/31/astra-6-3-is-breaking-shogi-ai/",
           "date": "",
-          "description": "私はバツイチだ。 24歳の時に結婚をして、25歳で離婚した。 そう、スピード離婚である。 彼の事は大好きだった。 大好きで大好きで、常日頃一緒にいたくて、 仕事のシフトも全部彼の予定に合わせた。 そうしていくうちに友達も減った。 逐一連絡する友達は居たが、友達と遊びに行くと「彼が浮気をしてしまうのではないか..."
-        },
-        {
-          "title": "Macが使い続けるほど重くなる不具合、外観モード「自動」が原因の1つ 見えないウィンドウが20日で4104個",
-          "link": "https://joho-todai.com/mac-slows-down-appearance-auto-mode-hidden-windows-4104/",
-          "date": "",
-          "description": "システムの音声を取り込む別のデスクトップアプリも、12月下旬に同じ対策を入れた。このアプリでの計測はなく、macrdpなどの数字を根拠にしている。画面共有や画面収録のように全ウィンドウの一覧を求めるアプリでは、同じ遅れが出る可能性がある。 ただし、このMac Studioで外観が「自動」になっていたかは確認されてい..."
-        },
-        {
-          "title": "2026年 おもしろかったインターネット",
-          "link": "https://dailyportalz.jp/kiji/best_internet_article_2026",
-          "date": "",
-          "description": "ドラマを見ていると登場人物が「ネットでこんなこと書かれてます！」と言うシーンがあります。大抵悪いことで。 そんなとき「ごめん！」と心の中で思うのはデイリーポータルZがインターネット生まれだからでしょうか。インターネット生まれ、インターネット育ちの私たちが、悪いことばかりじゃないよと伝えるリンク集で..."
-        },
-        {
-          "title": "なぜ若者たちはバカを受け容れなくなったのか？　現代のヒット作を貫く鉄則「必然性の美学」を解説する。｜海燕（月刊エンタメ情報誌〈Something Orange〉個人編集）",
-          "link": "https://note.com/kaien/n/nc8cf8e877195",
-          "date": "",
-          "description": "いまの若年層、十代から二十代くらいの若者たちのあいだで、フィクションの受け止め方が変わってきているのではないか。特に「何であれ愚かな行動」の許容度が下がってきているのでは？ そうだとしたらそれはなぜ？ 考えてみました。この記事が面白かった方はぜひ「Ｘ」や「はてなブックマーク」で言及お願いします。 ..."
+          "description": "2026年の将棋AI界は、激動の1年となった。 今年1年の振り返りは、たややんさんの動画に譲りたい。 【2026年末】将棋AI 5大ニュース＆たややん新モデルお披露目【将棋AI水匠／たややん】 https://www.youtube.com/watch?v=3SxmDmHlPJw 私としては、何と言っても12月のインパクトが大きすぎた。将棋AI界隈では、この1ヶ月..."
         }
       ]
     },
@@ -138,40 +140,40 @@
       "sourceLink": "https://zenn.dev/feed",
       "items": [
         {
+          "title": "AIエージェントの記憶基盤の設計と実装｜Agent Architecture（2/4）",
+          "link": "https://zenn.dev/y8dectir/articles/c14aa08333c8fe",
+          "date": "Thu, 31 Dec 2026 10:02:05 GMT",
+          "description": "手法探索エージェントの全体像と連載目次 · 第2回／全4回 第1回では、実際にエージェントが生成した研究の初稿を紹介しました。その中に、こんな一文がありました。 GOLD-1#4とGOLD-16#4の知見を使い、これらを取引のない日も含む共通期間で比較します。 この2つの知見を参照するように、あらかじめSkillに書いておいたわけではありません。このときの実行記録を見ると、2つの知見は別々の経路で"
+        },
+        {
+          "title": "自己改善型AIエージェントの設計思想と全体像｜Agent Architecture（1/4）",
+          "link": "https://zenn.dev/y8dectir/articles/61e0756987b143",
+          "date": "Thu, 31 Dec 2026 10:01:53 GMT",
+          "description": "OpenAIのAgent Improvement Loopでは、実行履歴とフィードバックから評価テストを作り、改善案をCodexに引き渡すまでの流れが紹介されています。AnthropicのDreaming with a dynamic workflowでは、終了したセッションから得た知見をWiki形式にまとめ、次のセッションで参照できるようにしています。 こうした流れを受けて、金融市場の取引手法を"
+        },
+        {
           "title": "詳解 筑波大学学園祭を支えた生配信インフラの全貌",
           "link": "https://zenn.dev/sohosai/articles/9701b483ebd0e0",
           "date": "Thu, 31 Dec 2026 08:38:19 GMT",
           "description": "この記事はjsys･kosen-2 Advent Calendarの13日目です。異次元の大遅刻をしています、アドベント失敗、ごめんなさい。前日はみょーーん (@_myo___n_) さんの「書きたいなの気持ち」、明日はsudy (@sudy_super) さんの「ベストバイ2026」です。まだどちらも投稿されていませんね、、、(私が言えたことではない) 今年のアドカレは同じ学園祭実行委員会の広報"
         },
         {
-          "title": "pg_parallel_bulkloadをどう速くしたか：AIと進めた計測と改善",
-          "link": "https://zenn.dev/xtakei/articles/pg-parallel-bulkload-2",
-          "date": "Thu, 31 Dec 2026 08:27:05 GMT",
-          "description": "前編では、各ワーカーが圧縮フレームを直接読む、完成したローダーの仕組みを説明した。 ここからは開発の最初に戻る。どう並列化するかをAIに相談して案を出してもらい、実測をもとに設計を変えていった。 AIが出してきた案は以下のとおり。 PostgreSQL側で空のパーティションと索引を作り、書き込み先のファイルパスと列の型を外部のRustローダーに渡す。 入力の一部をサンプルに取り、マージを分担するキ"
+          "title": "IT備品の交換・貸与を「iPadで受け取るだけ」にした話（Slackワークフロー × Notion × AWS Lambda）",
+          "link": "https://zenn.dev/walnut_963/articles/16ddb36e146045",
+          "date": "Thu, 31 Dec 2026 08:30:48 GMT",
+          "description": "突然ですが、あなたの会社ではどんなものを貸してくれますか！？ 弊社では、基本的なもの（PC・社用携帯、充電器、モバイルルーターなど）のほかに、 PCの覗き防止フィルターは必須貸与、 ヘッドセットやマウスは希望があれば貸与していますし、 （今回の仕組みではスコープ外ですが）有線キーボードも貸与可能です。 社用携帯の保護フィルムが割れたりしたら新しいものをお渡ししているし、 ケースも劣化すれば交換して"
         },
         {
-          "title": "Azure VMとNetherNetProxyでNintendo Switchから入れるマイクラサーバーを作る",
-          "link": "https://zenn.dev/yotan/articles/minecraft-bedrock-azure-vm-nethernetproxy",
-          "date": "Thu, 31 Dec 2026 07:44:54 GMT",
-          "description": "Azure VM 1 台で、統合版の専用サーバーを複数ワールド動かす Nintendo Switch からも PC からも、「ワールド」タブで選んで遊ぶ(DNS の偽装は不要) 独自ドメインなしで、Caddy による HTTPS 化 ワールドごとに起動・停止して、VM のリソースを調整する Azure リソースは Bicep でまとめてデプロイする 前回の記事では、マイクラ統合版を Azure C"
+          "title": "2026年、オンプレミスLLMは実務で使えるまでに進化した",
+          "link": "https://zenn.dev/neoai/articles/2832d92c146f4b",
+          "date": "Thu, 31 Dec 2026 08:23:38 GMT",
+          "description": "株式会社neoAIの大槻です。 2026年は、社内のGPUで動かせるLLMが大きく進化した一年でした。 企業が生成AIを活用するうえでは、サイバー攻撃への備えや個人情報の保護に加え、利用量に応じて膨らむトークン費用の管理も課題になります。こうした背景から、企業でもオープンモデルの導入に向けた検討が進んでいます。 そこで今回は、この1年でオープンモデルがどれくらい進化したのか、ベンチマークのスコアと"
         },
         {
-          "title": "大学生エンジニアが2026年を振り返った",
-          "link": "https://zenn.dev/takapom/articles/d223cdb10e5c00",
-          "date": "Thu, 31 Dec 2026 04:23:24 GMT",
-          "description": "2026年も残り1日もないですね。 現在、大学4回生の情報学部に所属しているたかぽんです。 2025年の5月からエンジニアを始めてから約1年半となりました。 今回は年末年始に2026年のエンジニア活動を振り返っていた中でふとzennに残したいと思い、書きました。 長年のエンジニア経験の方には刺さりづらいかもですが、学生でエンジニアをしている方や、これから就活を迎えるエンジニアの方に少しでもモチベー"
-        },
-        {
-          "title": "2027年に来るとされるAgent SwarmでOSSを作ってみた話",
-          "link": "https://zenn.dev/holy_fox/articles/agent-swarm-message-board",
-          "date": "Thu, 31 Dec 2026 02:57:49 GMT",
-          "description": "こんにちは！AIを使って開発してますか？自分としても2026年はより高度に自立したエージェントで開発を行うやり方が一般化してきた年だとも感じます。（寝ている間もAIに開発を進めさせてる人も多いかなと思います。） また、ここ数ヶ月はAIによるソフトウェア開発の任せ方が、一つのセッションで全工程を行う形から、複数のエージェントで分担する形へ広がってきたとも感じています。ただ、自分もサブエージェントなど"
-        },
-        {
-          "title": "Chromium の中のプロセス分離",
-          "link": "https://zenn.dev/a_kawashiro/articles/b68d53f200ab35",
-          "date": "Thu, 31 Dec 2026 02:39:30 GMT",
-          "description": "English version is here. Google Chrome や Firefox は、複数のプロセスを連携させてウェブブラウザを構成しています。Google Chrome のもとになっている Chromium の各プロセスの役割は、公式ドキュメント Multi-process Architecture で解説されています。この記事では、Chromium で YouTube にアクセ"
+          "title": "mise が便利だからみんなで使おう",
+          "link": "https://zenn.dev/kariya_mitsuru/articles/14191a1da5b253",
+          "date": "Thu, 31 Dec 2026 07:42:46 GMT",
+          "description": "mise が便利なので、みんなで使おう。以上。 出オチ。言いたいことは以上なのだが、これだけだと記事にならないのでもうちょっとだけ続くんじゃ。 mise（「ミーズ」と読む。この頃流行りの女の子ぬいとはちょっと違う。）は、開発ツールのバージョン管理、環境変数の設定、タスクランナーを 1 つにまとめた Rust 製のツールである。まぁ割とありがちなツールのようではあるが、ズボラなオレが推したい理由はコ"
         }
       ]
     },
